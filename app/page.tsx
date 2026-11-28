@@ -41,24 +41,23 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      
-      {/* HERO SECTION */}
       <section className="relative w-full h-screen min-h-[600px] flex items-center justify-start overflow-hidden">
-        
-        <div className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/hero-bg.jpg')" }}>
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/hero-bg.jpg')" }}
+        >
           <div className="absolute inset-0 bg-black/40"></div>
         </div>
 
-        {/* Tombol Pemilih Bahasa */}
         <div className="absolute top-4 right-4 md:right-8 z-50 flex gap-1.5 bg-black/30 p-1 rounded-full backdrop-blur-md border border-white/20 shadow-lg">
-          <button 
-            onClick={() => setLang('id')} 
+          <button
+            onClick={() => setLang('id')}
             className={`px-4 py-1 rounded-full text-xs font-bold transition-all ${lang === 'id' ? 'bg-white text-slate-900 shadow-sm' : 'bg-transparent text-white hover:bg-white/20'}`}
           >
             ID
           </button>
-          <button 
-            onClick={() => setLang('en')} 
+          <button
+            onClick={() => setLang('en')}
             className={`px-4 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'bg-transparent text-white hover:bg-white/20'}`}
           >
             EN
@@ -80,7 +79,10 @@ export default function Home() {
               >
                 {t.btnService}
               </a>
-              <Link href="/portfolio" className="border-2 border-white text-white px-8 py-3 rounded-full font-bold text-center hover:bg-white/20 transition-colors shadow-xl">
+              <Link
+                href="/portfolio"
+                className="border-2 border-white text-white px-8 py-3 rounded-full font-bold text-center hover:bg-white/20 transition-colors shadow-xl"
+              >
                 {t.btnMap}
               </Link>
             </div>
@@ -88,14 +90,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION TENTANG KAMI */}
       <section id="about" className="py-24 bg-white transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">{t.aboutTitle}</h2>
           <p className="text-slate-600 max-w-3xl mx-auto text-lg leading-relaxed mb-12">
             {t.aboutDesc}
           </p>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
             <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm">
               <h3 className="text-xl font-bold text-slate-800 mb-3">{t.feat1Title}</h3>
@@ -112,10 +113,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
-```[cite: 29, 30]
-
-Jika Anda juga ingin mengubah menu **"Layanan"** di *header* navigasi atas (`image_13f64a.png`), kirimkan kode komponen *Navbar*-nya dan akan saya sesuaikan[cite: 26].
