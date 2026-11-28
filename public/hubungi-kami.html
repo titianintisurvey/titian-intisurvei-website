@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - PT. Titian Inti Survei</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #060f1e;
+            --bg-card: rgba(13, 27, 48, 0.95);
+            --border-color: rgba(56, 189, 248, 0.25);
+            --accent-blue: #22a7f0;
+            --accent-yellow: #facc15;
+            --accent-yellow-hover: #fde047;
+            --text-white: #ffffff;
+            --text-muted: #94a3b8;
+            --whatsapp-green: #25d366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(34, 167, 240, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(250, 204, 21, 0.06) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: var(--text-white);
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem 2rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: #0a192f;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+        }
+
+        .brand-name { font-weight: 800; font-size: 1rem; letter-spacing: 0.5px; }
+
+        .btn-home {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.07);
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.25s ease;
+        }
+
+        .btn-home:hover {
+            background-color: var(--text-white);
+            color: var(--bg-dark);
+            border-color: var(--text-white);
+        }
+
+        /* Main Content */
+        main {
+            width: 100%;
+            max-width: 980px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 2.25rem;
+            align-items: center;
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .motto-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--accent-yellow);
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 3.6vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.5;
+            max-width: 520px;
+        }
+
+        .main-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.35rem;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--whatsapp-green);
+            color: #06140c;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 0.8rem 1.65rem;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            background-color: #34e074;
+        }
+
+        .wa-number {
+            color: var(--text-white);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+        }
+
+        /* Bagian Email & Lokasi yang Diperbesar & Berwarna Kuning */
+        .secondary-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.15rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--accent-yellow);
+            font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+            font-weight: 700;
+            line-height: 1.25;
+            transition: all 0.2s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-yellow-hover);
+            transform: translateX(4px);
+        }
+
+        .contact-link i {
+            width: 28px;
+            text-align: center;
+            color: var(--accent-yellow);
+            font-size: 1.25em;
+            flex-shrink: 0;
+        }
+
+        /* Bagian Kanan: QR Code WhatsApp */
+        .qr-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        #qrcode {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 14px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+        }
+
+        #qrcode img,
+        #qrcode canvas {
+            display: block;
+            width: 170px !important;
+            height: 170px !important;
+        }
+
+        .qr-section h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .qr-section p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.78rem;
+            width: 100%;
+        }
+
+        /* Responsif Mobile/Tablet tetap tanpa scroll */
+        @media (max-width: 850px) {
+            body {
+                padding: 0.9rem 1.1rem;
+            }
+
+            .brand-name {
+                font-size: 0.88rem;
+            }
+
+            .btn-home {
+                padding: 0.45rem 0.9rem;
+                font-size: 0.78rem;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+
+            .contact-info-section {
+                gap: 0.65rem;
+            }
+
+            .motto-badge {
+                font-size: 0.7rem;
+                padding: 0.25rem 0.7rem;
+            }
+
+            h1 {
+                font-size: 1.65rem;
+            }
+
+            .subtitle {
+                display: none;
+            }
+
+            .main-actions {
+                margin-top: 0.15rem;
+                gap: 0.65rem;
+            }
+
+            .btn-whatsapp {
+                padding: 0.6rem 1.15rem;
+                font-size: 0.85rem;
+            }
+
+            .wa-number {
+                font-size: 0.85rem;
+            }
+
+            .secondary-links {
+                margin-top: 0.25rem;
+                padding-top: 0.7rem;
+                gap: 0.65rem;
+            }
+
+            .contact-link {
+                font-size: 1rem;
+                gap: 10px;
+            }
+
+            .contact-link i {
+                width: 22px;
+                font-size: 1.1rem;
+            }
+
+            .qr-section {
+                flex-direction: row;
+                text-align: left;
+                padding: 0.85rem 1rem;
+                border-radius: 16px;
+                gap: 0.85rem;
+            }
+
+            #qrcode {
+                padding: 6px;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+
+            #qrcode img,
+            #qrcode canvas {
+                width: 78px !important;
+                height: 78px !important;
+            }
+
+            .qr-section h3 {
+                font-size: 0.92rem;
+                margin-bottom: 0.15rem;
+            }
+
+            .qr-section p {
+                font-size: 0.75rem;
+            }
+
+            footer {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="https://www.titianintisurvei.com/" class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            <span class="brand-name">PT. TITIAN INTI SURVEI</span>
+        </a>
+        <a href="https://www.titianintisurvei.com/" class="btn-home">
+            <i class="fa-solid fa-house"></i>
+            <span>Beranda</span>
+        </a>
+    </header>
+
+    <main>
+        <div class="contact-info-section">
+            <div class="motto-badge">
+                <i class="fa-solid fa-compass"></i>
+                <span>no map no plan</span>
+            </div>
+
+            <h1>Mari Berdiskusi</h1>
+            <p class="subtitle">
+                Hubungi kami untuk konsultasi pemetaan drone, Lidar, atau survei GIS presisi tinggi. Tim kami siap merespons kebutuhan Anda.
+            </p>
+            
+            <div class="main-actions">
+                <a href="https://wa.me/6287864558095" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp fa-lg"></i>
+                    <span>Chat via WhatsApp</span>
+                </a>
+                <span class="wa-number">0878-6455-8095</span>
+            </div>
+
+            <div class="secondary-links">
+                <a href="mailto:titianintisurvey@gmail.com" class="contact-link">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>titianintisurvey@gmail.com</span>
+                </a>
+                <a href="https://maps.app.goo.gl/DBPFSNMwstvtd2KSA" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Lihat Lokasi Kantor (Google Maps)</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <div id="qrcode"></div>
+            <div class="qr-text">
+                <h3>Scan untuk WhatsApp</h3>
+                <p>Arahkan kamera ponsel Anda untuk langsung chat dengan PT. Titian Inti Survei.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 PT. Titian Inti Survei. Hak Cipta Dilindungi.
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const whatsappNumber = "6287864558095";
+        const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+
+        new QRCode("qrcode", {
+            text: whatsappUrl,
+            width: 170,
+            height: 170,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    </script>
+
+</body>
+</html>
