@@ -93,4 +93,13 @@ export default function RootLayout({
                 Tools Peta
               </Link>
 
-              <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-blue-400">
+              <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-blue-400">Google Maps</a>
+              <a href={`mailto:${company.email}`} className="hover:text-blue-400">{company.email}</a>
+            </div>
+          </div>
+        </footer>
+
+      </body>
+    </html>
+  );
+}
