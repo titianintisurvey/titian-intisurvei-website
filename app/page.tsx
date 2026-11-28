@@ -4,15 +4,13 @@ import { useState } from 'react';
 import Link from "next/link";
 
 export default function Home() {
-  // State untuk mengatur bahasa di halaman beranda
   const [lang, setLang] = useState<'id' | 'en'>('id');
 
-  // Konten Dwibahasa untuk Beranda
   const content = {
     id: {
       heroTitle: "Pemetaan Presisi untuk Keputusan Cepat",
       heroDesc: "Lihat dan ukur lokasi proyek Anda dari berbagai sudut. Kami menghadirkan data lapangan yang presisi melalui teknologi drone, Lidar, dan GIS tingkat lanjut.",
-      btnService: "Jelajahi Layanan",
+      btnService: "Layanan",
       btnMap: "Lihat Peta Interaktif",
       aboutTitle: "Mitra Survey Terpercaya Anda",
       aboutDesc: "PT. TITIAN INTI SURVEI hadir untuk mendukung kebutuhan proyek infrastruktur, pertambangan, dan konstruksi dengan pendekatan profesional, metode kerja terukur, dan hasil data yang siap digunakan.",
@@ -26,7 +24,7 @@ export default function Home() {
     en: {
       heroTitle: "Precision Mapping for Rapid Decisions",
       heroDesc: "Visualize and measure your project site from every angle. We deliver precise field data through advanced drone, Lidar, and GIS technology.",
-      btnService: "Explore Services",
+      btnService: "Services",
       btnMap: "View Interactive Map",
       aboutTitle: "Your Trusted Surveying Partner",
       aboutDesc: "PT. TITIAN INTI SURVEI is here to support infrastructure, mining, and construction projects with a professional approach, measurable workflows, and ready-to-use data.",
@@ -51,7 +49,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/40"></div>
         </div>
 
-        {/* POSISI BARU: Tombol Pemilih Bahasa ditarik ke pojok kanan atas (di atas tombol Hubungi Kami) */}
+        {/* Tombol Pemilih Bahasa */}
         <div className="absolute top-4 right-4 md:right-8 z-50 flex gap-1.5 bg-black/30 p-1 rounded-full backdrop-blur-md border border-white/20 shadow-lg">
           <button 
             onClick={() => setLang('id')} 
@@ -76,9 +74,12 @@ export default function Home() {
               {t.heroDesc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/services" className="bg-white text-slate-900 px-8 py-3 rounded-full font-bold text-center hover:bg-gray-100 transition-colors shadow-xl">
+              <a
+                href="/tis_virtual_office_v6.html"
+                className="bg-white text-slate-900 px-8 py-3 rounded-full font-bold text-center hover:bg-gray-100 transition-colors shadow-xl"
+              >
                 {t.btnService}
-              </Link>
+              </a>
               <Link href="/portfolio" className="border-2 border-white text-white px-8 py-3 rounded-full font-bold text-center hover:bg-white/20 transition-colors shadow-xl">
                 {t.btnMap}
               </Link>
@@ -115,3 +116,6 @@ export default function Home() {
     </div>
   );
 }
+```[cite: 29, 30]
+
+Jika Anda juga ingin mengubah menu **"Layanan"** di *header* navigasi atas (`image_13f64a.png`), kirimkan kode komponen *Navbar*-nya dan akan saya sesuaikan[cite: 26].
