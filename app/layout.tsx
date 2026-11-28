@@ -40,61 +40,10 @@ export default function RootLayout({
             <div className="flex justify-between items-center py-1">
               
               {/* Logo & Brand Tampil Penuh Tanpa Bulatan Putih */}
-              <Link className="flex flex-col items-center hover:scale-105 transition-transform duration-300" href="/">
-                <Image ${company.name}`} alt="{`Logo" className="drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)] object-contain" height="{75}" priority src="/tis-logo.png" width="{75}"/>
-                <strong className="text-lg md:text-xl tracking-tight font-extrabold drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] text-center text-white mt-1">
-                  {company.name}
-                </strong>
-              </Link>
-
-              {/* Menu Tengah */}
-              <nav className="hidden md:flex space-x-8 font-medium drop-shadow-md items-center">
-                <Link className="hover:text-blue-300 transition-colors" href="/#about">Profil</Link>
-                <a href="/tis_virtual_office_v6.html" className="hover:text-blue-300 transition-colors">Layanan</a>
-                <Link className="hover:text-blue-300 transition-colors" href="/portfolio">Portofolio</Link>
-                <Link className="hover:text-blue-300 transition-colors" href="/#projects">Pengalaman</Link>
-                
-                {/* Menu Tools Baru (Untuk Tampilan Desktop) */}
-                <Link className="text-[#38bdf8] font-bold hover:text-blue-300 transition-colors" href="/peta-pancang.html" rel="noopener noreferrer" target="_blank">
-                  Tools
-                </Link>
-              </nav>
-
-              {/* Tombol Aksi Kanan */}
-              <div className="hidden md:flex items-center gap-5 drop-shadow-md">
-                <Link className="font-semibold hover:text-blue-300 transition-colors" href="/#contact">
-                  Log in
-                </Link>
-                <a href="/hubungi-kami.html" className="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg">
-                  Hubungi Kami
-                </a>
-              </div>
-
-            </div>
-          </div>
-        </header>
-
-        <main>
-          {children}
-        </main>
-
-        <footer className="bg-[#0b132b] text-white py-12 mt-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div>
-              <strong className="text-2xl block mb-2 font-bold">{company.name}</strong>
-              <p className="text-slate-400 max-w-sm text-sm leading-relaxed">{company.address}</p>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm font-medium">
-              <Link className="hover:text-blue-400" href="/">Beranda</Link>
-              <a href="/tis_virtual_office_v6.html" className="hover:text-blue-400">Layanan</a>
-              
-              {/* Menu Tools Baru (Untuk Tampilan Mobile / HP) */}
-              <Link className="text-[#38bdf8] hover:text-blue-400" href="/peta-pancang.html" rel="noopener noreferrer" target="_blank">
-                Tools Peta
-              </Link>
-
-              <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-blue-400">Google Maps</a>
-              <a href={`mailto:${company.email}`} className="hover:text-blue-400">{company.email}</a>
+              <Link href="/" className="flex flex-col items-center hover:scale-105 transition-transform duration-300">
+                <Image
+                  src="/tis-logo.png"
+                  alt={`Logo ${company.name}`} width={75} height={75} className="drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)] object-contain" priority /> <strong className="text-lg md:text-xl tracking-tight font-extrabold drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] text-center text-white mt-1"> {company.name} </strong> </Link>  {/* Menu Tengah */} <nav className="hidden md:flex space-x-8 font-medium drop-shadow-md items-center"> <Link href="/#about" className="hover:text-blue-300 transition-colors">Profil</Link> <a href="/tis_virtual_office_v6.html" className="hover:text-blue-300 transition-colors">Layanan</a> <Link href="/portfolio" className="hover:text-blue-300 transition-colors">Portofolio</Link> <Link href="/#projects" className="hover:text-blue-300 transition-colors">Pengalaman</Link>  {/* Menu Tools Baru (Untuk Tampilan Desktop) */} <Link href="/peta-pancang.html" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] font-bold hover:text-blue-300 transition-colors"> Tools </Link> </nav>  {/* Tombol Aksi Kanan */} <div className="hidden md:flex items-center gap-5 drop-shadow-md"> <Link href="/#contact" className="font-semibold hover:text-blue-300 transition-colors"> Log in </Link> <a href="/hubungi-kami.html" className="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg"> Hubungi Kami </a> </div>  </div> </div> </header>  <main> {children} </main>  <footer className="bg-[#0b132b] text-white py-12 mt-20"> <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"> <div> <strong className="text-2xl block mb-2 font-bold">{company.name}</strong> <p className="text-slate-400 max-w-sm text-sm leading-relaxed">{company.address}</p> </div> <div className="flex flex-wrap gap-4 text-sm font-medium"> <Link href="/" className="hover:text-blue-400">Beranda</Link> <a href="/tis_virtual_office_v6.html" className="hover:text-blue-400">Layanan</a>  {/* Menu Tools Baru (Untuk Tampilan Mobile / HP) */} <Link href="/peta-pancang.html" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] hover:text-blue-400"> Tools Peta </Link>  <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-blue-400">Google Maps</a> <a href={`mailto:${company.email}`} className="hover:text-blue-400">{company.email}</a>
             </div>
           </div>
         </footer>
