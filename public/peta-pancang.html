@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
@@ -24,8 +24,8 @@
             box-shadow: 10px 0 30px rgba(0, 8, 20, 0.3); display: flex; flex-direction: column; padding: 20px 16px; overflow-y: auto; gap: 10px;
         }
 
-        .header { display: flex; flex-direction: column; align-items: center; margin-bottom: 2px; }
-        .header img { height: 80px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08)); }
+        .header { display: flex; flex-direction: column; align-items: center; margin-bottom: 2px; gap: 6px; text-align: center; }
+        .brand-text-title { font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: 0.4px; line-height: 1.25; }
         .badge-title {
             display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #0369a1;
             border: 1px solid #bae6fd; padding: 3px 10px; border-radius: 9999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
@@ -61,4 +61,669 @@
         .info-card.active { display: block; }
         .info-item { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; padding: 3px 0; border-bottom: 1px dashed #dcfce7; }
         .info-item:last-child { border-bottom: none; }
-        .info-label { color: #166534
+        .info-label { color: #166534; font-weight: 600; }
+        .info-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #14532d; }
+
+        #map { flex: 1; height: 100vh; z-index: 2; background: #ffffff; }
+
+        .spatial-toolbar {
+            position: absolute; 
+            top: 20px; 
+            left: 460px;
+            z-index: 1000; 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); 
+            padding: 8px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex; 
+            gap: 6px; 
+            border: 1px solid #cbd5e1; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            max-width: calc(100vw - 740px); 
+        }
+        .btn-map-tool { padding: 6px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 11px; font-weight: 600; color: #334155; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s; }
+        select.btn-map-tool { padding: 5px 8px; background: #ffffff; cursor: pointer; }
+        .btn-map-tool:hover { background: #e2e8f0; color: #0f172a; }
+        .btn-map-tool.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
+        .point-marker-label { background: rgba(15, 23, 42, 0.92); border: 1px solid #38bdf8; color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; text-align: center; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.3); pointer-events: none; }
+        .cad-contour-label { background: rgba(255, 255, 255, 0.95); border: 1px solid #ea580c; color: #c2410c; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 0 3px; border-radius: 2px; text-align: center; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.18); line-height: 12px; pointer-events: none; }
+        .manual-text-label { color: #dc2626; font-weight: 800; font-size: 13px; white-space: nowrap; text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff; }
+
+        .custom-popup .leaflet-popup-content-wrapper { background: rgba(15, 23, 42, 0.94); color: #ffffff; border-radius: 8px; padding: 6px 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .custom-popup .leaflet-popup-tip { background: rgba(15, 23, 42, 0.94); }
+        .popup-title { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+        .popup-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #38bdf8; margin: 2px 0; }
+        .utm-info-box { margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(255, 255, 255, 0.2); font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.4; color: #f1f5f9; }
+        .utm-info-box span { color: #38bdf8; font-weight: 700; }
+
+        .del-layer-icon {
+            float: right;
+            margin-left: 12px;
+            background: #fee2e2;
+            color: #ef4444;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 9px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .del-layer-icon:hover {
+            background: #fca5a5;
+            color: #991b1b;
+        }
+        .leaflet-control-layers-overlays label {
+            display: flex;
+            align-items: center;
+        }
+        .leaflet-control-layers-overlays span {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<svg class="contour-overlay" viewBox="0 0 1920 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="contour-bg-minor" d="M -50,120 C 120,80 260,110 320,220 C 370,310 240,400 110,410 C -20,420 -60,250 -50,120 Z"/>
+    <path class="contour-bg-major" d="M -80,90 C 150,40 310,80 390,210 C 450,330 300,450 140,460 C -40,470 -90,260 -80,90 Z"/>
+    <path class="contour-bg-minor" d="M -100,580 C 250,560 420,720 700,620 C 980,520 1150,720 1450,580 C 1650,490 1850,590 2050,540"/>
+    <path class="contour-bg-major" d="M -100,640 C 280,620 450,800 750,680 C 1020,570 1200,800 1500,640 C 1720,530 1880,650 2050,590"/>
+</svg>
+
+<div class="sidebar">
+    <div class="header">
+        <div class="brand-text-title">PT TITIAN INTI SURVEI</div>
+        <div class="badge-title"><span class="badge-dot"></span> Spatial & Survey Engine</div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-btn active" id="tabPointsBtn" onclick="switchTab('points')">📍 Titik</button>
+        <button class="nav-btn" id="tabContourBtn" onclick="switchTab('contour')">📊 Kontur</button>
+        <button class="nav-btn" id="tabCadBtn" onclick="switchTab('cad')">📐 CAD DXF</button>
+        <button class="nav-btn" id="tabKmlBtn" onclick="switchTab('kml')">🌍 KML/KMZ</button>
+        <button class="nav-btn" id="tabSearchBtn" onclick="switchTab('search')">🔍 Cari</button>
+    </div>
+
+    <!-- TAB: POINTS -->
+    <div id="sectionPoints">
+        <div class="panel-section">
+            <div class="section-title">⚙️ Konfigurasi Plot Titik</div>
+            <div class="form-group">
+                <label>Format Susunan Kolom Data</label>
+                <select id="pointFormatOrder" onchange="updateUploadText('points')">
+                    <option value="ENZC" selected>E, N, Z, CODE</option>
+                    <option value="NEZC">N, E, Z, CODE</option>
+                    <option value="CENZ">CODE, E, N, Z</option>
+                    <option value="CNEZ">CODE, N, E, Z</option>
+                    <option value="PENZC">POINT, E, N, Z, CODE</option>
+                    <option value="PNEZC">POINT, N, E, Z, CODE</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Sistem Koordinat</label>
+                <select id="coordTypePoints" onchange="toggleZoneSection('points')">
+                    <option value="utm" selected>UTM WGS84 (Meter)</option>
+                    <option value="geo">Geografis (Longitude, Latitude)</option>
+                </select>
+            </div>
+            <div class="grid-2" id="utmParamsPoints">
+                <div class="form-group"><label>Zona UTM</label><input type="number" id="zoneNumPoints" value="47" min="1" max="60"></div>
+                <div class="form-group"><label>Hemisfer</label><select id="hemispherePoints"><option value="N" selected>Utara (N)</option><option value="S">Selatan (S)</option></select></div>
+            </div>
+        </div>
+
+        <div class="upload-area" id="dropZonePoints" onclick="document.getElementById('fileInputPoints').click()">
+            <div class="upload-icon">📍</div>
+            <div class="upload-text" id="uploadTextPoints">Upload CSV Titik<br>(E, N, Z, Code)</div>
+            <div class="upload-hint-badge">Klik untuk memilih file data</div>
+            <input type="file" id="fileInputPoints" accept=".csv,.txt">
+        </div>
+        <button class="btn-action" onclick="processAndPlotPoints()">📍 Plotting Titik ke Peta</button>
+    </div>
+
+    <!-- TAB: CONTOUR -->
+    <div id="sectionContour" style="display: none;">
+        <div class="panel-section">
+            <div class="section-title">⚙️ Parameter Kontur Map</div>
+            <div class="form-group">
+                <label>Format Susunan Kolom Data</label>
+                <select id="contourFormatOrder" onchange="updateUploadText('contour')">
+                    <option value="ENZC" selected>E, N, Z, CODE</option>
+                    <option value="NEZC">N, E, Z, CODE</option>
+                    <option value="CENZ">CODE, E, N, Z</option>
+                    <option value="CNEZ">CODE, N, E, Z</option>
+                    <option value="PENZC">POINT, E, N, Z, CODE</option>
+                    <option value="PNEZC">POINT, N, E, Z, CODE</option>
+                </select>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Sistem Koordinat</label>
+                    <select id="coordTypeCsv" onchange="toggleZoneSection('contour')">
+                        <option value="utm" selected>UTM (WGS84 Meter)</option>
+                        <option value="geo">Geografis (Lat/Long)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Interval (CI)</label>
+                    <select id="contourInterval">
+                        <option value="0.25">0.25 m</option>
+                        <option value="0.5">0.50 m</option>
+                        <option value="1.0" selected>1.00 m</option>
+                        <option value="2.0">2.00 m</option>
+                        <option value="5.0">5.00 m</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid-2" id="utmParamsCsv" style="margin-top: 4px;">
+                <div class="form-group"><label>Zona UTM</label><input type="number" id="zoneNumCsv" value="47" min="1" max="60"></div>
+                <div class="form-group"><label>Hemisfer</label><select id="hemisphereCsv"><option value="N" selected>Utara (N)</option><option value="S">Selatan (S)</option></select></div>
+            </div>
+        </div>
+
+        <div class="upload-area" id="dropZoneCsv" onclick="document.getElementById('fileInputCsv').click()">
+            <div class="upload-icon">📊</div>
+            <div class="upload-text" id="uploadTextContour">Upload CSV Kontur<br>(E, N, Z, Code)</div>
+            <div class="upload-hint-badge">Klik untuk memilih file data</div>
+            <input type="file" id="fileInputCsv" accept=".csv,.txt">
+        </div>
+        <button class="btn-action" onclick="processAndGenerateContour()">⚡ Generate & Plot Kontur</button>
+    </div>
+
+    <!-- TAB: CAD -->
+    <div id="sectionCad" style="display: none;">
+        <div class="panel-section">
+            <div class="section-title">🌐 Referensi Spasial CAD</div>
+            <div class="form-group">
+                <label>Sistem Koordinat Proyek CAD</label>
+                <select id="coordTypeCad">
+                    <option value="utm" selected>UTM WGS84 (Easting/Northing)</option>
+                    <option value="geo">Geografis (Longitude/Latitude)</option>
+                </select>
+            </div>
+            <div class="grid-2" style="margin-top: 4px;">
+                <div class="form-group"><label>Zona UTM</label><input type="number" id="zoneNumCad" value="47" min="1" max="60"></div>
+                <div class="form-group"><label>Hemisfer</label><select id="hemisphereCad"><option value="N" selected>Utara (N)</option><option value="S">Selatan (S)</option></select></div>
+            </div>
+        </div>
+
+        <div class="upload-area" id="dropZoneCad" onclick="document.getElementById('fileInputCad').click()">
+            <div class="upload-icon">📐</div>
+            <div class="upload-text" id="uploadTextCad">Upload File AutoCAD (.DXF)</div>
+            <div class="upload-hint-badge">Klik untuk memilih file .dxf</div>
+            <input type="file" id="fileInputCad" accept=".dxf">
+        </div>
+        <button class="btn-action" onclick="processCadFile()">🗺️ Plotting DXF ke Map</button>
+    </div>
+
+    <!-- TAB: KML/KMZ -->
+    <div id="sectionKml" style="display: none;">
+        <div class="panel-section">
+            <div class="section-title">🌍 Tampilkan Data Google Earth</div>
+            <p style="font-size: 10.5px; color: #475569; line-height: 1.4; margin-bottom: 6px;">Plot marker, garis, dan area langsung dari berkas Google Earth.</p>
+        </div>
+        <div class="upload-area" id="dropZoneKml" onclick="document.getElementById('fileInputKml').click()">
+            <div class="upload-icon">🌍</div>
+            <div class="upload-text" id="uploadTextKml">Upload File KML/KMZ</div>
+            <div class="upload-hint-badge">Pilih format .kml atau .kmz</div>
+            <input type="file" id="fileInputKml" accept=".kml,.kmz">
+        </div>
+        <button class="btn-action" onclick="processKmlFile()">🗺️ Plotting KML ke Map</button>
+    </div>
+
+    <!-- TAB: CARI KOORDINAT -->
+    <div id="sectionSearch" style="display: none;">
+        <div class="panel-section">
+            <div class="section-title">🔍 Pencarian Koordinat</div>
+            <p style="font-size: 10.5px; color: #475569; line-height: 1.4; margin-bottom: 6px;">Masukkan titik referensi untuk mencari dan menandai lokasi di peta.</p>
+            <div class="form-group">
+                <label>Sistem Koordinat Input</label>
+                <select id="searchCoordType" onchange="toggleZoneSection('search')">
+                    <option value="utm" selected>UTM WGS84 (Meter)</option>
+                    <option value="geo">Geografis (Longitude, Latitude)</option>
+                </select>
+            </div>
+            <div class="grid-2">
+                <div class="form-group"><label>X (Easting) / Longitude</label><input type="number" id="searchX" placeholder="Misal: 101.5"></div>
+                <div class="form-group"><label>Y (Northing) / Latitude</label><input type="number" id="searchY" placeholder="Misal: 0.5"></div>
+            </div>
+            <div class="grid-2" id="utmParamsSearch" style="margin-top: 4px;">
+                <div class="form-group"><label>Zona UTM</label><input type="number" id="searchZone" value="47" min="1" max="60"></div>
+                <div class="form-group"><label>Hemisfer</label><select id="searchHemisphere"><option value="N" selected>Utara (N)</option><option value="S">Selatan (S)</option></select></div>
+            </div>
+            <button class="btn-action" style="margin-top:8px;" onclick="searchCoordinate()">🔍 Cari Lokasi & Tandai</button>
+        </div>
+    </div>
+
+    <div class="info-card" id="infoPanel">
+        <div class="section-title" style="color: #166534; margin-bottom:4px;">📊 Ringkasan Data Terakhir</div>
+        <div class="info-item"><span class="info-label">Nama Berkas</span><span class="info-val" id="infoFileName" style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</span></div>
+        <div class="info-item"><span class="info-label">Total Entitas/Objek</span><span class="info-val" id="infoCount">0</span></div>
+        <div class="info-item" id="infoExtraRow1" style="display: none;"><span class="info-label" id="infoExtraLabel1">Info</span><span class="info-val" id="infoExtraVal1">-</span></div>
+        <div class="info-item" id="infoExtraRow2" style="display: none;"><span class="info-label" id="infoExtraLabel2">Info</span><span class="info-val" id="infoExtraVal2">-</span></div>
+    </div>
+
+    <!-- EXPORT PANEL -->
+    <div class="panel-section" style="margin-top: auto; border-top: 2px solid #e2e8f0; background:#f8fafc; margin-bottom: 0;">
+        <div class="section-title">💾 Ekspor Seluruh Data Peta</div>
+        <div class="grid-2">
+            <div class="form-group"><label>Format Output</label><select id="exportFormat"><option value="dxf">AutoCAD DXF</option><option value="kml">G-Earth KML</option><option value="kmz">G-Earth KMZ</option></select></div>
+            <div class="form-group"><label>Zona UTM (DXF)</label><input type="number" id="exportZone" value="47"></div>
+        </div>
+        <button class="btn-action" style="background: linear-gradient(145deg, #10b981, #059669);" onclick="exportAllData()">📤 Download Hasil Ekspor</button>
+    </div>
+</div>
+
+<!-- Floating Toolbar & Multi-Layer Drawing Selection -->
+<div class="spatial-toolbar">
+    <select id="drawLayerSelector" class="btn-map-tool" title="Pilih layer aktif untuk menggambar">
+        <option value="defaultDrawLayer">✏️ Coretan Utama</option>
+    </select>
+    <button class="btn-map-tool" title="Buat Layer Gambar Baru" onclick="addDrawLayer()">➕ Layer</button>
+    
+    <div style="width:1px; background:#cbd5e1; height:24px; margin:0 4px;"></div>
+
+    <button class="btn-map-tool active" id="toolInfoBtn" onclick="setMapTool('info')" title="Pilih Informasi">ℹ️ Info</button>
+    <button class="btn-map-tool" id="toolPointBtn" onclick="setMapTool('point')" title="Tambah Titik Manual">📍 Titik</button>
+    <button class="btn-map-tool" id="toolTextBtn" onclick="setMapTool('text')" title="Tambah Teks Manual">🔠 Teks</button>
+    <button class="btn-map-tool" id="toolPenBtn" onclick="setMapTool('pen')" title="Gambar Bebas (Freehand)">🖊️ Pen</button>
+    
+    <div style="width:1px; background:#cbd5e1; height:24px; margin:0 4px;"></div>
+    
+    <button class="btn-map-tool" id="toolDistBtn" onclick="setMapTool('distance')" title="Ukur Jarak Garis">📏 Jarak</button>
+    <button class="btn-map-tool" id="toolAngleBtn" onclick="setMapTool('angle')" title="Ukur Sudut">📐 Sudut</button>
+    <button class="btn-map-tool" id="toolPolylineBtn" onclick="setMapTool('polyline')" title="Gambar Polyline/Garis">〰️ Garis</button>
+    <button class="btn-map-tool" id="toolPolygonBtn" onclick="setMapTool('polygon')" title="Gambar Poligon/Area">🔷 Poligon</button>
+    
+    <button class="btn-map-tool" id="btnFinishCurrentDraw" style="display:none; background:#10b981; color:#fff; border-color:#059669;" onclick="finishCurrentDrawing()">✔️ Selesai</button>
+    <button class="btn-map-tool" style="color:#ef4444;" onclick="clearActiveDrawLayer()">🗑️ Bersih</button>
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dxf-parser@1.1.2/dist/dxf-parser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/togeojson/0.16.0/togeojson.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+    const map = L.map('map', { zoomControl: false, doubleClickZoom: false }).setView([0.5, 101.5], 6);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    const googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 22, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], attribution: '&copy; Google Maps' }).addTo(map);
+    const googleRoadmap = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 22, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'] });
+    const blankWhiteLayer = L.layerGroup();
+    const layerControl = L.control.layers({"🛰️ G-Satellite": googleHybrid, "🗺️ G-Map": googleRoadmap, "⬜ Kanvas Putih": blankWhiteLayer}, {}, { position: 'topright', collapsed: false }).addTo(map);
+
+    let customLayers = {};
+    let drawLayers = {};
+
+    let defaultDrawId = 'defaultDrawLayer';
+    drawLayers[defaultDrawId] = L.featureGroup().addTo(map);
+    customLayers[defaultDrawId] = drawLayers[defaultDrawId];
+    layerControl.addOverlay(drawLayers[defaultDrawId], "✏️ Coretan Utama");
+
+    function getActiveDrawLayer() { return drawLayers[document.getElementById('drawLayerSelector').value]; }
+
+    function addDrawLayer() {
+        let layerName = prompt("Masukkan nama layer gambar baru:", "Layer Coretan " + (Object.keys(drawLayers).length + 1));
+        if (!layerName) return;
+        let layerId = 'draw_' + Date.now();
+        drawLayers[layerId] = L.featureGroup().addTo(map);
+        customLayers[layerId] = drawLayers[layerId];
+        
+        let labelHtml = `✏️ ${layerName} <span class="del-layer-icon" onclick="deleteCustomLayer('${layerId}', event)" title="Hapus Layer Secara Permanen">❌</span>`;
+        layerControl.addOverlay(drawLayers[layerId], labelHtml);
+        
+        let opt = document.createElement('option');
+        opt.value = layerId; opt.text = `✏️ ${layerName}`;
+        document.getElementById('drawLayerSelector').appendChild(opt);
+        document.getElementById('drawLayerSelector').value = layerId;
+    }
+
+    window.deleteCustomLayer = function(layerId, event) {
+        event.stopPropagation();
+        event.preventDefault();
+
+        if(!confirm("Yakin hapus layer ini secara permanen dari peta?")) return;
+
+        let layer = customLayers[layerId];
+        if (layer) {
+            map.removeLayer(layer);
+            layerControl.removeLayer(layer);
+            delete customLayers[layerId];
+
+            if (drawLayers[layerId]) {
+                delete drawLayers[layerId];
+                let select = document.getElementById('drawLayerSelector');
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === layerId) {
+                        select.remove(i); break;
+                    }
+                }
+                if (select.value === layerId || !select.value) {
+                    select.value = select.options.length > 0 ? select.options[0].value : '';
+                }
+            }
+        }
+    };
+
+    function clearActiveDrawLayer() {
+        if(confirm("Hapus semua isi coretan di layer yang sedang aktif?")) {
+            getActiveDrawLayer().clearLayers();
+            if (tempLineLayer) { map.removeLayer(tempLineLayer); tempLineLayer = null; }
+            if (map.hasLayer(snapIndicator)) map.removeLayer(snapIndicator);
+            drawPoints = []; setMapTool('info');
+        }
+    }
+
+    let plottedPointTargets = []; 
+    const snapIndicator = L.circleMarker([0, 0], { radius: 8, color: '#facc15', weight: 2.5, fillColor: '#fde047', fillOpacity: 0.4, interactive: false });
+
+    let rawPointsText = null, rawPointsName = "", rawCsvText = null, rawCsvName = "", rawCadFile = null, rawCadName = "", rawKmlFile = null, rawKmlName = "";
+    let activeMapTool = 'info';
+    let drawPoints = [];
+    let tempLineLayer = null;
+
+    function updateUploadText(mode) {
+        let val = document.getElementById(mode === 'points' ? 'pointFormatOrder' : 'contourFormatOrder').value;
+        let formatStr = "";
+        if (val === 'ENZC') formatStr = "(E, N, Z, Code)";
+        else if (val === 'NEZC') formatStr = "(N, E, Z, Code)";
+        else if (val === 'CENZ') formatStr = "(Code, E, N, Z)";
+        else if (val === 'CNEZ') formatStr = "(Code, N, E, Z)";
+        else if (val === 'PENZC') formatStr = "(Point, E, N, Z, Code)";
+        else if (val === 'PNEZC') formatStr = "(Point, N, E, Z, Code)";
+        
+        document.getElementById(mode === 'points' ? 'uploadTextPoints' : 'uploadTextContour').innerHTML = `Upload CSV ${mode==='points'?'Titik':'Kontur'}<br>${formatStr}`;
+    }
+
+    function switchTab(mode) {
+        ['points', 'contour', 'cad', 'kml', 'search'].forEach(t => {
+            document.getElementById('section' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (mode === t) ? 'block' : 'none';
+            document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn').className = (mode === t) ? 'nav-btn active' : 'nav-btn';
+        });
+    }
+
+    function toggleZoneSection(mode) {
+        let typeId = mode === 'points' ? 'coordTypePoints' : mode === 'contour' ? 'coordTypeCsv' : 'searchCoordType';
+        let paramId = mode === 'points' ? 'utmParamsPoints' : mode === 'contour' ? 'utmParamsCsv' : 'utmParamsSearch';
+        document.getElementById(paramId).style.display = (document.getElementById(typeId).value === 'utm') ? 'grid' : 'none';
+    }
+
+    function parseRowData(r, formatOrder, defaultIndex) {
+        let x, y, z, code;
+        if (formatOrder === 'ENZC') { x = parseFloat(r[0]); y = parseFloat(r[1]); z = parseFloat(r[2]) || 0; code = r[3] !== undefined ? String(r[3]) : `P${defaultIndex}`; }
+        else if (formatOrder === 'NEZC') { y = parseFloat(r[0]); x = parseFloat(r[1]); z = parseFloat(r[2]) || 0; code = r[3] !== undefined ? String(r[3]) : `P${defaultIndex}`; }
+        else if (formatOrder === 'CENZ') { code = r[0] !== undefined ? String(r[0]) : `P${defaultIndex}`; x = parseFloat(r[1]); y = parseFloat(r[2]); z = parseFloat(r[3]) || 0; }
+        else if (formatOrder === 'CNEZ') { code = r[0] !== undefined ? String(r[0]) : `P${defaultIndex}`; y = parseFloat(r[1]); x = parseFloat(r[2]); z = parseFloat(r[3]) || 0; }
+        else if (formatOrder === 'PENZC') { x = parseFloat(r[1]); y = parseFloat(r[2]); z = parseFloat(r[3]) || 0; code = r[4] !== undefined ? String(r[4]) : String(r[0] || `P${defaultIndex}`); }
+        else if (formatOrder === 'PNEZC') { y = parseFloat(r[1]); x = parseFloat(r[2]); z = parseFloat(r[3]) || 0; code = r[4] !== undefined ? String(r[4]) : String(r[0] || `P${defaultIndex}`); }
+        return { x, y, z, code };
+    }
+
+    const a = 6378137.0, f = 1 / 298.257223563, k0 = 0.9996, e = Math.sqrt(2 * f - f * f), eSq = e * e, ePrimeSq = eSq / (1 - eSq);
+    function utmToLatLon(easting, northing, zone, hem) {
+        let x = easting - 500000.0, y = (hem === 'S') ? northing - 10000000.0 : northing;
+        const lonOrigin = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180, M = y / k0;
+        const mu = M / (a * (1 - eSq / 4 - 3 * eSq * eSq / 64 - 5 * eSq * eSq * eSq / 256)), e1 = (1 - Math.sqrt(1 - eSq)) / (1 + Math.sqrt(1 - eSq));
+        const phi1Rad = mu + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu) + (151 * Math.pow(e1, 3) / 96) * Math.sin(6 * mu);
+        const N1 = a / Math.sqrt(1 - eSq * Math.sin(phi1Rad) * Math.sin(phi1Rad)), T1 = Math.tan(phi1Rad) * Math.tan(phi1Rad), C1 = ePrimeSq * Math.cos(phi1Rad) * Math.cos(phi1Rad), R1 = a * (1 - eSq) / Math.pow(1 - eSq * Math.sin(phi1Rad) * Math.sin(phi1Rad), 1.5), D = x / (N1 * k0);
+        let latRad = phi1Rad - (N1 * Math.tan(phi1Rad) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ePrimeSq) * Math.pow(D, 4) / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ePrimeSq - 3 * C1 * C1) * Math.pow(D, 6) / 720);
+        let lonRad = lonOrigin + (D - (1 + 2 * T1 + C1) * Math.pow(D, 3) / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ePrimeSq + 24 * T1 * T1) * Math.pow(D, 5) / 120) / Math.cos(phi1Rad);
+        return { lat: latRad * 180 / Math.PI, lon: lonRad * 180 / Math.PI };
+    }
+    function latLonToUtm(lat, lon, zone, hem) {
+        const latRad = lat * Math.PI / 180, lonRad = lon * Math.PI / 180, lonOrigin = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+        const N = a / Math.sqrt(1 - eSq * Math.sin(latRad) * Math.sin(latRad)), T = Math.tan(latRad) * Math.tan(latRad), C = ePrimeSq * Math.cos(latRad) * Math.cos(latRad), A = Math.cos(latRad) * (lonRad - lonOrigin);
+        const M = a * ((1 - eSq / 4 - 3 * eSq * eSq / 64 - 5 * eSq * eSq * eSq / 256) * latRad - (3 * eSq / 8 + 3 * eSq * eSq / 32 + 45 * eSq * eSq * eSq / 1024) * Math.sin(2 * latRad) + (15 * eSq * eSq / 256 + 45 * eSq * eSq * eSq / 1024) * Math.sin(4 * latRad) - (35 * eSq * eSq * eSq / 3072) * Math.sin(6 * latRad));
+        const easting = k0 * N * (A + (1 - T + C) * Math.pow(A, 3) / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ePrimeSq) * Math.pow(A, 5) / 120) + 500000.0;
+        let northing = k0 * (M + N * Math.tan(latRad) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ePrimeSq) * Math.pow(A, 6) / 720));
+        if (hem === 'S') northing += 10000000.0;
+        return { easting: easting, northing: northing };
+    }
+
+    function searchCoordinate() {
+        const type = document.getElementById('searchCoordType').value, x = parseFloat(document.getElementById('searchX').value), y = parseFloat(document.getElementById('searchY').value), z = parseInt(document.getElementById('searchZone').value, 10), h = document.getElementById('searchHemisphere').value;
+        if (isNaN(x) || isNaN(y)) return alert("Masukkan format koordinat yang valid!");
+        let lat, lon, utmE, utmN;
+        if (type === 'utm') { const geo = utmToLatLon(x, y, z, h); lat = geo.lat; lon = geo.lon; utmE = x; utmN = y; } else { lat = y; lon = x; const utm = latLonToUtm(lat, lon, z, h); utmE = utm.easting; utmN = utm.northing; }
+        const ll = L.latLng(lat, lon); const marker = L.marker(ll).addTo(getActiveDrawLayer());
+        marker.bindPopup(`<div style="min-width: 155px;"><div class="popup-title">Hasil Pencarian</div><div class="utm-info-box"><div>E (X): <span>${utmE.toFixed(3)}</span></div><div>N (Y): <span>${utmN.toFixed(3)}</span></div><div style="margin-top:2px;">Lat: <span>${lat.toFixed(6)}</span></div><div>Lon: <span>${lon.toFixed(6)}</span></div></div></div>`, { className: 'custom-popup' }).openPopup();
+        map.setView(ll, 18);
+    }
+
+    document.getElementById('fileInputPoints').addEventListener('change', (e) => { if (e.target.files.length) { rawPointsName = e.target.files[0].name; const r = new FileReader(); r.onload = (evt) => { rawPointsText = evt.target.result; document.getElementById('uploadTextPoints').innerHTML = `Siap Plot:<br>${rawPointsName}`; }; r.readAsText(e.target.files[0]); }});
+    function processAndPlotPoints() {
+        if (!rawPointsText) return alert("Pilih CSV titik!");
+        const rows = Papa.parse(rawPointsText.trim(), { dynamicTyping: true, skipEmptyLines: true }).data; if (!rows.length) return;
+        let sIdx = typeof rows[0][0] === 'string' || isNaN(rows[0][0]) || (typeof rows[0][1] === 'string' && isNaN(rows[0][1])) ? 1 : 0;
+        const fmt = document.getElementById('pointFormatOrder').value, cType = document.getElementById('coordTypePoints').value, zone = parseInt(document.getElementById('zoneNumPoints').value, 10), hem = document.getElementById('hemispherePoints').value;
+        const currentLayer = L.featureGroup().addTo(map); let count = 0;
+        for (let i = sIdx; i < rows.length; i++) {
+            const p = parseRowData(rows[i], fmt, i); if (isNaN(p.x) || isNaN(p.y)) continue;
+            let lat, lon, ue, un;
+            if (cType === 'utm') { const g = utmToLatLon(p.x, p.y, zone, hem); lat = g.lat; lon = g.lon; ue = p.x; un = p.y; } else { lat = p.y; lon = p.x; const u = latLonToUtm(lat, lon, zone, hem); ue = u.easting; un = u.northing; }
+            const ll = L.latLng(lat, lon); plottedPointTargets.push(ll);
+            const m = L.circleMarker(ll, { radius: 5, color: '#ffffff', weight: 1.5, fillColor: '#0284c7', fillOpacity: 0.95 });
+            const lbl = L.marker(ll, { icon: L.divIcon({ className: 'point-marker-label', html: p.code, iconSize: [40, 14], iconAnchor: [20, 18] }) });
+            m.bindPopup(`<div style="min-width: 155px;"><div class="popup-title">Titik Survei</div><div class="popup-val">${p.code}</div><div style="font-size:11px; color:#38bdf8;">Z: <b>${p.z.toFixed(3)} m</b></div><div class="utm-info-box"><div>E: <span>${ue.toFixed(3)}</span></div><div>N: <span>${un.toFixed(3)}</span></div></div></div>`, { className: 'custom-popup' });
+            currentLayer.addLayer(m); currentLayer.addLayer(lbl); count++;
+        }
+        if (currentLayer.getLayers().length > 0) { 
+            map.fitBounds(currentLayer.getBounds(), { padding: [40, 40] }); 
+            let layerId = 'data_' + Date.now();
+            customLayers[layerId] = currentLayer;
+            let labelHtml = `📍 Titik: ${rawPointsName} <span class="del-layer-icon" onclick="deleteCustomLayer('${layerId}', event)" title="Hapus">❌</span>`;
+            layerControl.addOverlay(currentLayer, labelHtml); 
+        }
+        rawPointsText = null; document.getElementById('fileInputPoints').value = ""; updateUploadText('points');
+    }
+
+    document.getElementById('fileInputCsv').addEventListener('change', (e) => { if (e.target.files.length) { rawCsvName = e.target.files[0].name; const r = new FileReader(); r.onload = (evt) => { rawCsvText = evt.target.result; document.getElementById('uploadTextContour').innerHTML = `Siap Proses:<br>${rawCsvName}`; }; r.readAsText(e.target.files[0]); }});
+    function processAndGenerateContour() {
+        if (!rawCsvText) return alert("Pilih CSV kontur!");
+        const rows = Papa.parse(rawCsvText.trim(), { dynamicTyping: true, skipEmptyLines: true }).data; if (rows.length < 4) return alert("Minimal 4 titik.");
+        let sIdx = typeof rows[0][0] === 'string' || isNaN(rows[0][0]) || (typeof rows[0][1] === 'string' && isNaN(rows[0][1])) ? 1 : 0;
+        const fmt = document.getElementById('contourFormatOrder').value, cType = document.getElementById('coordTypeCsv').value, zone = parseInt(document.getElementById('zoneNumCsv').value, 10), hem = document.getElementById('hemisphereCsv').value, ci = parseFloat(document.getElementById('contourInterval').value);
+        let pts = [], minZ = Infinity, maxZ = -Infinity, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = sIdx; i < rows.length; i++) {
+            const p = parseRowData(rows[i], fmt, i); if (isNaN(p.x) || isNaN(p.y) || isNaN(p.z)) continue;
+            let lat, lon; if (cType === 'utm') { const g = utmToLatLon(p.x, p.y, zone, hem); lat = g.lat; lon = g.lon; } else { lat = p.y; lon = p.x; }
+            pts.push({ x: lon, y: lat, z: p.z });
+            if (lon < minX) minX = lon; if (lon > maxX) maxX = lon; if (lat < minY) minY = lat; if (lat > maxY) maxY = lat; if (p.z < minZ) minZ = p.z; if (p.z > maxZ) maxZ = p.z;
+        }
+        const cLayer = L.featureGroup().addTo(map);
+        const gridRes = 50, grid = [], xStep = (maxX - minX) / (gridRes - 1), yStep = (maxY - minY) / (gridRes - 1);
+        for (let i = 0; i < gridRes; i++) { grid[i] = []; const curY = minY + i * yStep; for (let j = 0; j < gridRes; j++) { const curX = minX + j * xStep; let num = 0, den = 0; for (let k = 0; k < pts.length; k++) { const dSq = (pts[k].x - curX) ** 2 + (pts[k].y - curY) ** 2; if (dSq < 1e-10) { num = pts[k].z; den = 1; break; } const w = 1 / Math.pow(dSq, 1.25); num += pts[k].z * w; den += w; } grid[i][j] = den > 0 ? num / den : 0; } }
+        const lvls = []; for (let z = Math.ceil(minZ / ci) * ci; z <= maxZ; z += ci) lvls.push(parseFloat(z.toFixed(2)));
+        const polylines = runConrecChained(grid, minX, maxX, minY, maxY, lvls);
+        polylines.forEach(c => {
+            const isMaj = Math.abs(c.level - Math.round(c.level)) < 1e-4 && (Math.round(c.level) % 2 === 0);
+            L.polyline(c.coords, { color: isMaj ? '#ea580c' : '#64748b', weight: isMaj ? 2.5 : 1.0 }).addTo(cLayer);
+        });
+        if (cLayer.getLayers().length > 0) { 
+            map.fitBounds(cLayer.getBounds(), { padding: [30, 30] }); 
+            let layerId = 'data_' + Date.now();
+            customLayers[layerId] = cLayer;
+            let labelHtml = `📊 Kontur: ${rawCsvName} <span class="del-layer-icon" onclick="deleteCustomLayer('${layerId}', event)" title="Hapus">❌</span>`;
+            layerControl.addOverlay(cLayer, labelHtml); 
+        }
+        rawCsvText = null; document.getElementById('fileInputCsv').value = ""; updateUploadText('contour');
+    }
+
+    function runConrecChained(d, xmin, xmax, ymin, ymax, zs) {
+        const iub = d.length - 1, jub = d[0].length - 1, x = (j) => xmin + (j * (xmax - xmin)) / jub, y = (i) => ymin + (i * (ymax - ymin)) / iub, results = [];
+        zs.forEach(zLvl => { const rSeg = []; for (let i = 0; i < iub; i++) { for (let j = 0; j < jub; j++) { const z1 = d[i][j], z2 = d[i][j+1], z3 = d[i+1][j+1], z4 = d[i+1][j], dmin = Math.min(z1, z2, z3, z4), dmax = Math.max(z1, z2, z3, z4); if (zLvl >= dmin && zLvl <= dmax) { const pts = []; if ((z1 < zLvl && z2 >= zLvl) || (z1 >= zLvl && z2 < zLvl)) pts.push([y(i), x(j) + (x(j+1)-x(j)) * (zLvl-z1)/(z2-z1)]); if ((z2 < zLvl && z3 >= zLvl) || (z2 >= zLvl && z3 < zLvl)) pts.push([y(i) + (y(i+1)-y(i)) * (zLvl-z2)/(z3-z2), x(j+1)]); if ((z3 < zLvl && z4 >= zLvl) || (z3 >= zLvl && z4 < zLvl)) pts.push([y(i+1), x(j) + (x(j+1)-x(j)) * (zLvl-z4)/(z3-z4)]); if ((z4 < zLvl && z1 >= zLvl) || (z4 >= zLvl && z1 < zLvl)) pts.push([y(i) + (y(i+1)-y(i)) * (zLvl-z1)/(z4-z1), x(j)]); if (pts.length >= 2) rSeg.push([pts[0], pts[1]]); } } }
+        stitchSegments(rSeg).forEach(line => results.push({ level: zLvl, coords: line })); }); return results;
+    }
+    function stitchSegments(segments) {
+        if (!segments.length) return []; const polylines = [], used = new Uint8Array(segments.length);
+        for (let i = 0; i < segments.length; i++) { if (used[i]) continue; used[i] = 1; let cLine = [segments[i][0], segments[i][1]], ext = true; while (ext) { ext = false; const h = cLine[0], t = cLine[cLine.length - 1]; for (let j = 0; j < segments.length; j++) { if (used[j]) continue; const p1 = segments[j][0], p2 = segments[j][1], tol = 1e-7; if (Math.hypot(t[0] - p1[0], t[1] - p1[1]) < tol) { cLine.push(p2); used[j] = 1; ext = true; break; } else if (Math.hypot(t[0] - p2[0], t[1] - p2[1]) < tol) { cLine.push(p1); used[j] = 1; ext = true; break; } else if (Math.hypot(h[0] - p2[0], h[1] - p2[1]) < tol) { cLine.unshift(p1); used[j] = 1; ext = true; break; } else if (Math.hypot(h[0] - p1[0], h[1] - p1[1]) < tol) { cLine.unshift(p2); used[j] = 1; ext = true; break; } } } polylines.push(cLine); } return polylines;
+    }
+
+    document.getElementById('fileInputCad').addEventListener('change', (e) => { if (e.target.files.length) { rawCadFile = e.target.files[0]; rawCadName = rawCadFile.name; document.getElementById('uploadTextCad').innerHTML = `Siap Plot:<br>${rawCadName}`; }});
+    async function processCadFile() {
+        if (!rawCadFile) return alert("Pilih berkas DXF!"); const str = await rawCadFile.text(); const p = new DxfParser(); let dxf = null; try { dxf = p.parseSync(str); } catch (e) { return alert("Gagal baca DXF"); }
+        const cLayer = L.featureGroup().addTo(map), cType = document.getElementById('coordTypeCad').value, z = parseInt(document.getElementById('zoneNumCad').value, 10), h = document.getElementById('hemisphereCad').value;
+        const ll = (x, y) => { if (cType === 'utm') { const g = utmToLatLon(x, y, z, h); return [g.lat, g.lon]; } return [y, x]; };
+        if (dxf.entities && dxf.entities.length) dxf.entities.forEach(ent => { if (ent.type === 'LINE') L.polyline([ll(ent.vertices[0].x, ent.vertices[0].y), ll(ent.vertices[1].x, ent.vertices[1].y)], { color: '#0284c7', weight: 2 }).addTo(cLayer); else if (ent.type === 'LWPOLYLINE' || ent.type === 'POLYLINE') { const pts = ent.vertices.map(v => ll(v.x, v.y)); if (ent.shape) pts.push(pts[0]); L.polyline(pts, { color: '#059669', weight: 2 }).addTo(cLayer); } else if (ent.type === 'CIRCLE' || ent.type === 'POINT') L.circleMarker(ll(ent.position ? ent.position.x : ent.x, ent.position ? ent.position.y : ent.y), { radius: 3.5, color: '#dc2626', fillColor: '#ef4444' }).addTo(cLayer); });
+        if (cLayer.getLayers().length > 0) { 
+            map.fitBounds(cLayer.getBounds(), { padding: [40, 40] }); 
+            let layerId = 'data_' + Date.now();
+            customLayers[layerId] = cLayer;
+            let labelHtml = `📐 CAD: ${rawCadName} <span class="del-layer-icon" onclick="deleteCustomLayer('${layerId}', event)" title="Hapus">❌</span>`;
+            layerControl.addOverlay(cLayer, labelHtml); 
+        }
+        rawCadFile = null; document.getElementById('fileInputCad').value = ""; document.getElementById('uploadTextCad').textContent = "Upload AutoCAD (.DXF)";
+    }
+
+    document.getElementById('fileInputKml').addEventListener('change', (e) => { if (e.target.files.length) { rawKmlFile = e.target.files[0]; rawKmlName = rawKmlFile.name; document.getElementById('uploadTextKml').innerHTML = `Siap Tampil:<br>${rawKmlName}`; }});
+    async function processKmlFile() {
+        if (!rawKmlFile) return alert("Pilih KML/KMZ!");
+        try {
+            let text = "";
+            if (rawKmlName.toLowerCase().endsWith('.kmz')) { const zip = await JSZip.loadAsync(rawKmlFile); const obj = Object.values(zip.files).find(f => f.name.toLowerCase().endsWith('.kml')); if(!obj) return alert("Tidak ada data KML."); text = await obj.async("string"); }
+            else text = await rawKmlFile.text();
+            const geo = toGeoJSON.kml(new DOMParser().parseFromString(text, "text/xml"));
+            const lyr = L.geoJSON(geo, { pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5, color: '#fff', weight: 1.5, fillColor: '#eab308' }), style: (f) => ({ color: '#ca8a04', weight: 3 }) }).addTo(map);
+            if (lyr.getLayers().length > 0) { 
+                map.fitBounds(lyr.getBounds()); 
+                let layerId = 'data_' + Date.now();
+                customLayers[layerId] = lyr;
+                let labelHtml = `🌍 KML: ${rawKmlName} <span class="del-layer-icon" onclick="deleteCustomLayer('${layerId}', event)" title="Hapus">❌</span>`;
+                layerControl.addOverlay(lyr, labelHtml); 
+            }
+        } catch (e) { alert("Error: " + e.message); }
+        rawKmlFile = null; document.getElementById('fileInputKml').value = ""; document.getElementById('uploadTextKml').textContent = "Upload File KML/KMZ";
+    }
+
+    function exportAllData() {
+        const format = document.getElementById('exportFormat').value, exportZone = parseInt(document.getElementById('exportZone').value, 10);
+        let allGroups = Object.values(customLayers);
+        
+        if (format === 'kml' || format === 'kmz') {
+            let kml = '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>';
+            allGroups.forEach(g => { g.eachLayer(l => {
+                if (l.options && l.options.icon && l.options.icon.options.className && l.options.icon.options.className.includes('label')) return;
+                if (l instanceof L.Marker || l instanceof L.CircleMarker) { let ll = l.getLatLng(); kml += `<Placemark><Point><coordinates>${ll.lng},${ll.lat},0</coordinates></Point></Placemark>`; }
+                else if (l instanceof L.Polyline) {
+                    let isPoly = l instanceof L.Polygon, tag = isPoly ? 'Polygon' : 'LineString'; let latlngs = l.getLatLngs(); while(latlngs.length>0 && Array.isArray(latlngs[0])) latlngs=latlngs[0];
+                    let cStr = latlngs.map(c => `${c.lng},${c.lat},0`).join(' '); if(isPoly && latlngs.length>0) cStr += ` ${latlngs[0].lng},${latlngs[0].lat},0`;
+                    kml += `<Placemark><${tag}>${isPoly?'<outerBoundaryIs><LinearRing>':''}<coordinates>${cStr}</coordinates>${isPoly?'</LinearRing></outerBoundaryIs>':''}</${tag}></Placemark>`;
+                }
+            })}); kml += '</Document></kml>';
+            if (format === 'kml') trigDl(kml, 'Hasil_Ekspor.kml', 'application/vnd.google-earth.kml+xml');
+            else { let zip = new JSZip(); zip.file("doc.kml", kml); zip.generateAsync({type: "blob"}).then(c => trigDl(c, 'Hasil_Ekspor.kmz', 'application/vnd.google-earth.kmz')); }
+        } else if (format === 'dxf') {
+            let dxf = `0\nSECTION\n2\nENTITIES\n`;
+            allGroups.forEach(g => { g.eachLayer(l => {
+                if (l.options && l.options.icon && l.options.icon.options.className && l.options.icon.options.className.includes('label')) return;
+                if (l instanceof L.Marker || l instanceof L.CircleMarker) { let ll = l.getLatLng(); let u = latLonToUtm(ll.lat, ll.lng, exportZone, 'N'); dxf += `0\nPOINT\n8\nExportLayer\n10\n${u.easting.toFixed(3)}\n20\n${u.northing.toFixed(3)}\n30\n0.000\n`; }
+                else if (l instanceof L.Polyline) {
+                    let isP = l instanceof L.Polygon, latlngs = l.getLatLngs(); while(latlngs.length>0 && Array.isArray(latlngs[0])) latlngs=latlngs[0];
+                    let p = latlngs.map(c => latLonToUtm(c.lat, c.lng, exportZone, 'N')); if(isP && p.length>0) p.push(p[0]);
+                    dxf += `0\nLWPOLYLINE\n8\nExportLayer\n90\n${p.length}\n70\n${isP?1:0}\n`; p.forEach(pt => { dxf += `10\n${pt.easting.toFixed(3)}\n20\n${pt.northing.toFixed(3)}\n`; });
+                }
+            })}); dxf += `0\nENDSEC\n0\nEOF\n`; trigDl(dxf, 'Hasil_Ekspor.dxf', 'application/dxf');
+        }
+    }
+    function trigDl(content, name, type) { const url = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], {type})); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url); }
+
+    let isPenDrawing = false;
+    let currentPenLine = null;
+    let penPoints = [];
+
+    function setMapTool(tool) {
+        activeMapTool = tool;
+        ['Info', 'Point', 'Text', 'Pen', 'Dist', 'Angle', 'Polyline', 'Polygon'].forEach(t => { const btn = document.getElementById('tool' + t + 'Btn'); if(btn) btn.className = (tool.toLowerCase() === t.toLowerCase() || (tool==='distance' && t==='Dist')) ? 'btn-map-tool active' : 'btn-map-tool'; });
+        document.getElementById('btnFinishCurrentDraw').style.display = (tool === 'polygon' || tool === 'polyline') ? 'flex' : 'none';
+        if(tool === 'pen') map.dragging.disable(); else map.dragging.enable();
+        drawPoints = []; if (tempLineLayer) { map.removeLayer(tempLineLayer); tempLineLayer = null; }
+        if (map.hasLayer(snapIndicator)) map.removeLayer(snapIndicator);
+        map.getContainer().style.cursor = (tool === 'info') ? 'default' : 'crosshair';
+    }
+
+    function getSnappedLatLng(mouseLatLng) {
+        if (!plottedPointTargets.length) return mouseLatLng;
+        let cPt = null, mDist = Infinity, mPt = map.latLngToLayerPoint(mouseLatLng);
+        plottedPointTargets.forEach(tgt => { const d = mPt.distanceTo(map.latLngToLayerPoint(tgt)); if (d < 18 && d < mDist) { mDist = d; cPt = tgt; } });
+        return cPt || mouseLatLng;
+    }
+
+    map.on('mousedown', function(e) {
+        if (activeMapTool !== 'pen') return;
+        isPenDrawing = true; penPoints = [e.latlng];
+        currentPenLine = L.polyline(penPoints, { color: '#ef4444', weight: 3 }).addTo(getActiveDrawLayer());
+    });
+    
+    map.on('mousemove', function(e) {
+        if (activeMapTool === 'pen' && isPenDrawing) { penPoints.push(e.latlng); currentPenLine.setLatLngs(penPoints); }
+        else if (activeMapTool !== 'info' && activeMapTool !== 'pen') {
+            const snapped = getSnappedLatLng(e.latlng);
+            if (snapped !== e.latlng) { snapIndicator.setLatLng(snapped); if (!map.hasLayer(snapIndicator)) map.addLayer(snapIndicator); } 
+            else if (map.hasLayer(snapIndicator)) map.removeLayer(snapIndicator);
+        }
+    });
+
+    map.on('mouseup', function(e) { if (activeMapTool === 'pen' && isPenDrawing) { isPenDrawing = false; currentPenLine = null; penPoints = []; } });
+
+    map.on('click', function(e) {
+        if (activeMapTool === 'info' || activeMapTool === 'pen') return;
+        const pt = getSnappedLatLng(e.latlng); 
+        
+        if (activeMapTool === 'point') { L.circleMarker(pt, { radius: 5, color: '#ffffff', weight: 2, fillColor: '#3b82f6', fillOpacity: 1 }).addTo(getActiveDrawLayer()); plottedPointTargets.push(pt); return; }
+        if (activeMapTool === 'text') { let txt = prompt("Masukkan Teks:"); if (txt) L.marker(pt, { icon: L.divIcon({ className: 'manual-text-label', html: txt, iconSize: [100, 20], iconAnchor: [50, 10] }) }).addTo(getActiveDrawLayer()); return; }
+
+        drawPoints.push(pt);
+        L.circleMarker(pt, { radius: 4, color: '#ffffff', fillColor: '#ef4444', fillOpacity: 1 }).addTo(getActiveDrawLayer());
+
+        if (activeMapTool === 'distance' && drawPoints.length > 1) {
+            L.polyline(drawPoints, { color: '#f97316', weight: 3, dashArray: '4 4' }).addTo(getActiveDrawLayer());
+            let tDist = 0; for (let i = 0; i < drawPoints.length - 1; i++) tDist += drawPoints[i].distanceTo(drawPoints[i+1]);
+            L.popup({ className: 'custom-popup' }).setLatLng(pt).setContent(`<div class="popup-title">Jarak Spasial</div><div class="popup-val">${tDist > 1000 ? (tDist / 1000).toFixed(3) + ' km' : tDist.toFixed(2) + ' m'}</div>`).openOn(map);
+        } else if (activeMapTool === 'angle') {
+            if (drawPoints.length === 2) { tempLineLayer = L.polyline(drawPoints, { color: '#eab308', weight: 2, dashArray: '3 3' }).addTo(map); }
+            else if (drawPoints.length === 3) {
+                if (tempLineLayer) { map.removeLayer(tempLineLayer); tempLineLayer = null; }
+                L.polyline([drawPoints[0], drawPoints[1], drawPoints[2]], { color: '#eab308', weight: 3 }).addTo(getActiveDrawLayer());
+                let p1 = map.project(drawPoints[0]), p2 = map.project(drawPoints[1]), p3 = map.project(drawPoints[2]);
+                let a1 = Math.atan2(p1.y - p2.y, p1.x - p2.x), a2 = Math.atan2(p3.y - p2.y, p3.x - p2.x);
+                let angle = (a2 - a1) * 180 / Math.PI; if (angle < 0) angle += 360; if (angle > 180) angle = 360 - angle; 
+                L.popup({ className: 'custom-popup' }).setLatLng(drawPoints[1]).setContent(`<div class="popup-title">Sudut Terbentuk</div><div class="popup-val">${angle.toFixed(2)}°</div>`).addTo(map);
+                drawPoints = [];
+            }
+        } else if (activeMapTool === 'polyline' || activeMapTool === 'polygon') {
+            if (tempLineLayer) map.removeLayer(tempLineLayer);
+            tempLineLayer = L.polyline(drawPoints, { color: '#0284c7', weight: 2.5, dashArray: '3 3' }).addTo(map);
+        }
+    });
+
+    map.on('dblclick', function() { finishCurrentDrawing(); });
+    function finishCurrentDrawing() {
+        if (activeMapTool === 'polygon') {
+            if (drawPoints.length < 3) return alert("Minimal 3 titik!");
+            if (tempLineLayer) { map.removeLayer(tempLineLayer); tempLineLayer = null; }
+            const polygon = L.polygon(drawPoints, { color: '#10b981', weight: 2.5, fillColor: '#34d399', fillOpacity: 0.35 }).addTo(getActiveDrawLayer());
+            let area = 0;
+            for (let i = 0; i < drawPoints.length; i++) {
+                const p1 = drawPoints[i], p2 = drawPoints[(i + 1) % drawPoints.length];
+                area += (p2.lng - p1.lng) * (Math.PI / 180) * (2 + Math.sin(p1.lat * Math.PI / 180) + Math.sin(p2.lat * Math.PI / 180));
+            }
+            area = Math.abs(area * 6378137 * 6378137 / 2.0);
+            polygon.bindPopup(`<div style="min-width: 160px;"><div class="popup-title">Hasil Poligon</div><div class="popup-val">${area.toFixed(2)} m²</div><div style="font-size:11px; color:#38bdf8;">Luas: <b>${(area / 10000).toFixed(4)} Ha</b></div></div>`, { className: 'custom-popup' }).openPopup();
+            drawPoints = []; setMapTool('info');
+        } else if (activeMapTool === 'polyline') {
+            if (drawPoints.length < 2) return;
+            if (tempLineLayer) { map.removeLayer(tempLineLayer); tempLineLayer = null; }
+            L.polyline(drawPoints, { color: '#0284c7', weight: 3 }).addTo(getActiveDrawLayer());
+            drawPoints = []; setMapTool('info');
+        }
+    }
+</script>
+
+</body>
+</html>
