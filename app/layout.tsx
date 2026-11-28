@@ -28,9 +28,9 @@ export default function RootLayout({
         <div className="bg-[#0b132b] text-white text-sm py-2 px-4 flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4 z-50 relative shadow-md">
           <span className="font-bold text-blue-400">INFO TERBARU &rarr;</span>
           <span className="text-center">Layanan Pemetaan Lidar dan 3D Presisi Tinggi kini tersedia untuk proyek Anda.</span>
-          <Link href="/services" className="border border-white/40 hover:bg-white/20 px-4 py-1 rounded-full transition-colors text-xs font-semibold">
+          <a href="/tis_virtual_office_v6.html" className="border border-white/40 hover:bg-white/20 px-4 py-1 rounded-full transition-colors text-xs font-semibold">
             Pelajari Lebih Lanjut
-          </Link>
+          </a>
         </div>
 
         {/* Navbar Melayang dengan Posisi Ditarik Ke Atas (mt-5) */}
@@ -57,7 +57,7 @@ export default function RootLayout({
               {/* Menu Tengah */}
               <nav className="hidden md:flex space-x-8 font-medium drop-shadow-md items-center">
                 <Link href="/#about" className="hover:text-blue-300 transition-colors">Profil</Link>
-                <Link href="/services" className="hover:text-blue-300 transition-colors">Layanan</Link>
+                <a href="/tis_virtual_office_v6.html" className="hover:text-blue-300 transition-colors">Layanan</a>
                 <Link href="/portfolio" className="hover:text-blue-300 transition-colors">Portofolio</Link>
                 <Link href="/#projects" className="hover:text-blue-300 transition-colors">Pengalaman</Link>
                 
@@ -93,7 +93,7 @@ export default function RootLayout({
             </div>
             <div className="flex flex-wrap gap-4 text-sm font-medium">
               <Link href="/" className="hover:text-blue-400">Beranda</Link>
-              <Link href="/services" className="hover:text-blue-400">Layanan</Link>
+              <a href="/tis_virtual_office_v6.html" className="hover:text-blue-400">Layanan</a>
               
               {/* Menu Tools Baru (Untuk Tampilan Mobile / HP) */}
               <Link href="/peta-pancang.html" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] hover:text-blue-400">
@@ -110,3 +110,11 @@ export default function RootLayout({
     </html>
   );
 }
+```[cite: 29, 36]
+
+### Langkah Setelah *Paste* `layout.tsx`
+1. *Commit* dan *push* `layout.tsx` ke *branch* `main` di GitHub, lalu tunggu *deploy* selesai[cite: 25].
+2. Muat ulang halaman `titianintisurvei.com` (tekan `Ctrl+F5` atau *hard refresh* bila *cache* lama masih tersimpan), lalu klik menu **Layanan**[cite: 26, 36].
+3. **Verifikasi:** Alamat halaman akan menuju `[https://www.titianintisurvei.com/tis_virtual_office_v6.html](https://www.titianintisurvei.com/tis_virtual_office_v6.html)` dan menampilkan **Kantor Virtual 3D**[cite: 29].
+
+Apakah menu **Layanan** sudah mengarah ke `tis_virtual_office_v6.html` setelah *deploy* selesai?
