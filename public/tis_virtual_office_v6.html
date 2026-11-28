@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kantor Virtual 3D — PT Titian Inti Survei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#08111d;
+    --bg-panel:#0f172a;
+    --bg-card:#132033;
+    --ink:#f8fafc;
+    --muted:#94a3b8;
+    --cyan:#38bdf8;
+    --sky:#0284c7;
+    --teal:#0d9488;
+    --amber:#f59e0b;
+    --line:rgba(56,189,248,0.28);
+    --line-strong:rgba(56,189,248,0.55);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html, body{
+    margin:0; padding:0;
+    height:100vh; width:100vw;
+    overflow:hidden;
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(circle at 20% 0%, #10253f 0%, var(--bg-deep) 60%, #050b14 100%);
+    color:var(--ink);
+    display:flex; flex-direction:column;
+  }
+
+  header{
+    flex:0 0 auto;
+    padding:8px 16px;
+    border-bottom:1px solid var(--line);
+    background:rgba(8,17,29,0.94);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    z-index:20;
+  }
+  .brand-left{display:flex; align-items:center; gap:10px; min-width:0;}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px;
+    background:rgba(2,132,199,0.2); color:var(--cyan);
+    border:1px solid var(--line-strong); font-size:10px;
+    font-weight:800; letter-spacing:.08em; padding:4px 9px; border-radius:999px; white-space:nowrap;
+  }
+  h1{font-size:16px; margin:0; font-weight:800; letter-spacing:-0.01em; white-space:nowrap;}
+  h1 span{color:var(--cyan);}
+  .top-controls{display:flex; flex-wrap:wrap; gap:5px; align-items:center; justify-content:flex-end;}
+  .top-controls button, .top-controls a.home-btn{
+    border:1px solid var(--line-strong); background:rgba(19,32,51,0.95); color:var(--ink);
+    font-weight:700; font-size:11px; padding:5px 11px; border-radius:999px; cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; gap:4px;
+    transition:all 0.16s ease;
+  }
+  .top-controls button:hover, .top-controls a.home-btn:hover{border-color:var(--cyan); background:#182b45;}
+  .top-controls a.home-btn{background:rgba(15,118,110,0.35); border-color:#2dd4bf; color:#99f6e4;}
+  .top-controls button.primary{background:linear-gradient(135deg,#0284c7,#0ea5e9); border-color:#38bdf8; color:#fff;}
+  .top-controls button.on{background:var(--cyan); color:#06101c; border-color:var(--cyan);}
+
+  .workspace{
+    flex:1 1 auto;
+    min-height:0;
+    display:grid;
+    grid-template-columns: 230px 1fr 385px;
+    gap:10px;
+    padding:10px;
+  }
+
+  .left-panel{
+    background:rgba(15,23,42,0.94);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:10px;
+    display:flex; flex-direction:column; gap:8px;
+    overflow-y:auto;
+  }
+  .panel-label{
+    font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--cyan); border-bottom:1px solid var(--line); padding-bottom:5px;
+  }
+  .floors{display:flex; flex-direction:column; gap:6px;}
+  .floors button{
+    width:100%; text-align:left;
+    border:1px solid var(--line); background:rgba(19,32,51,0.85); color:#e2e8f0;
+    font-weight:800; font-size:12.5px; padding:9px 11px; border-radius:10px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    transition:all 0.16s ease;
+  }
+  .floors button:hover{border-color:var(--cyan); color:#fff;}
+  .floors button.on{
+    background:linear-gradient(135deg,#0284c7,#0369a1);
+    color:#fff; border-color:var(--cyan);
+    box-shadow:0 4px 12px rgba(2,132,199,0.35);
+  }
+  .floors button small{font-size:10px; font-weight:600; opacity:0.9;}
+
+  .zones{display:flex; flex-direction:column; gap:5px; overflow-y:auto; flex:1;}
+  .zones button{
+    width:100%; text-align:left;
+    border:1px solid rgba(148,163,184,0.22); background:rgba(19,32,51,0.68); color:#cbd5e1;
+    font-weight:600; font-size:11.5px; padding:7px 9px; border-radius:8px; cursor:pointer;
+    transition:all 0.15s ease;
+  }
+  .zones button:hover{border-color:var(--cyan); color:#fff;}
+  .zones button.on{border-color:var(--cyan); background:rgba(2,132,199,0.28); color:#7dd3fc; font-weight:700;}
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:4px 8px;
+    padding-top:6px; border-top:1px solid var(--line);
+    font-size:9.5px; font-weight:600; color:var(--muted);
+  }
+  .legend span i{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:3px;}
+
+  .center-stage{
+    position:relative;
+    height:100%;
+    min-height:0;
+    border:1.5px solid var(--line-strong);
+    border-radius:14px;
+    overflow:hidden;
+    background:#87ceeb;
+    box-shadow:0 12px 32px rgba(0,0,0,0.45);
+    touch-action:none;
+  }
+  #scene-container{width:100%; height:100%; position:relative;}
+  #scene-container canvas{display:block; width:100%; height:100%;}
+
+  .hud-top-left{
+    position:absolute; left:10px; top:10px;
+    background:rgba(8,17,29,0.88); border:1px solid var(--line);
+    backdrop-filter:blur(8px); padding:6px 11px; border-radius:10px;
+    pointer-events:none;
+  }
+  .hud-top-left strong{display:block; font-size:13px; color:#fff;}
+  .hud-top-left span{font-size:11px; color:var(--cyan); font-weight:600;}
+
+  .live-dot{
+    position:absolute; right:10px; top:10px;
+    background:rgba(8,17,29,0.88); color:#f8fafc; border:1px solid var(--line);
+    backdrop-filter:blur(8px); font-size:10.5px; font-weight:700;
+    padding:6px 10px; border-radius:999px; pointer-events:none;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .live-dot i{display:inline-block; width:7px; height:7px; border-radius:50%; background:#22c55e; margin-right:5px;}
+
+  .scene-hint{
+    position:absolute; left:10px; bottom:10px;
+    background:rgba(8,17,29,0.85); color:#e2e8f0; border:1px solid var(--line);
+    backdrop-filter:blur(8px); font-size:10.5px; font-weight:600;
+    padding:5px 10px; border-radius:999px; pointer-events:none;
+  }
+
+  .right-panel{
+    background:rgba(15,23,42,0.95);
+    border:1px solid var(--line-strong);
+    border-radius:14px;
+    padding:11px;
+    display:flex; flex-direction:column; gap:8px;
+    min-height:0;
+    overflow:hidden;
+  }
+  .room-summary{
+    flex:0 0 auto;
+    background:rgba(19,32,51,0.94);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 10px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .tag{
+    display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.07em;
+    background:#0369a1; color:#e0f2fe; border:1px solid rgba(125,211,252,0.35);
+    padding:2px 8px; border-radius:999px;
+  }
+  .status-pill{
+    display:inline-block; font-size:9.5px; font-weight:800; padding:2px 7px;
+    border-radius:999px; margin-left:5px; color:#fff;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .room-summary h2{margin:5px 0 3px; font-size:15px; font-weight:800; color:#fff;}
+  .room-summary p{margin:0; font-size:11.5px; line-height:1.42; color:#cbd5e1;}
+
+  .wa-card{
+    margin-top:8px;
+    background:linear-gradient(135deg, rgba(16,185,129,0.16), rgba(2,132,199,0.18));
+    border:1.5px solid #22c55e;
+    border-radius:10px;
+    padding:8px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .wa-qr{
+    width:72px; height:72px; flex:0 0 72px;
+    background:#fff; padding:4px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wa-qr img{width:100%; height:100%; display:block;}
+  .wa-info{flex:1; min-width:0;}
+  .wa-info strong{display:block; font-size:11.5px; color:#86efac;}
+  .wa-info span{display:block; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:800; color:#fff; margin:2px 0 5px;}
+  .wa-btn{
+    display:inline-flex; align-items:center; gap:5px;
+    background:#16a34a; color:#fff; text-decoration:none;
+    font-size:10.5px; font-weight:800; padding:5px 10px; border-radius:999px;
+    border:1px solid #4ade80;
+  }
+  .wa-btn:hover{background:#15803d;}
+
+  .agents{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;}
+  .agents button{
+    border:1px solid var(--line); background:#0f172a; color:#e2e8f0;
+    border-radius:999px; padding:4px 9px; font-weight:700; font-size:10.5px; cursor:pointer;
+  }
+  .agents button.on{background:var(--cyan); color:#06101c; border-color:var(--cyan);}
+
+  .agent-actions{display:flex; gap:6px; margin-top:7px;}
+  .agent-actions button{
+    flex:1; border:1px solid #38bdf8; background:#0284c7; color:#fff;
+    border-radius:999px; padding:5px 9px; font-weight:700; font-size:10.5px; cursor:pointer;
+  }
+  .agent-actions button.ghost{background:#0f172a; color:#e2e8f0; border-color:var(--line-strong);}
+
+  .taskline{
+    margin-top:6px; background:rgba(2,132,199,0.16); border:1px dashed var(--cyan);
+    border-radius:8px; padding:5px 8px; font-size:10.5px; color:#e0f2fe;
+  }
+
+  .chat-box{
+    flex:1 1 auto;
+    min-height:0;
+    display:flex; flex-direction:column;
+    background:#0b1524;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px;
+  }
+  .chat-header{
+    flex:0 0 auto;
+    font-size:11px; font-weight:800; color:var(--cyan);
+    padding-bottom:6px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .chat-messages{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    padding:6px 2px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .bubble{
+    background:#132238; border:1px solid rgba(148,163,184,0.22);
+    border-radius:12px 12px 12px 4px;
+    padding:8px 10px; font-size:12px; line-height:1.45; color:#f1f5f9;
+  }
+  .bubble.me{
+    background:rgba(2,132,199,0.28); border-color:rgba(56,189,248,0.45);
+    border-radius:12px 12px 4px 12px; margin-left:22px; color:#e0f2fe;
+  }
+  .bubble .who{font-weight:800; color:var(--cyan); font-size:11px;}
+  .bubble.typing{color:var(--muted); font-style:italic;}
+
+  .quick-prompts{
+    flex:0 0 auto;
+    display:flex; flex-wrap:wrap; gap:4px;
+    padding:5px 0;
+  }
+  .quick-prompts button{
+    border:1px solid rgba(56,189,248,0.35); background:rgba(15,23,42,0.9); color:#7dd3fc;
+    border-radius:999px; padding:4px 8px; font-size:10px; font-weight:600; cursor:pointer;
+  }
+  .quick-prompts button:hover{background:rgba(2,132,199,0.25);}
+
+  .chatrow{flex:0 0 auto; display:flex; gap:6px; margin-top:4px;}
+  .chatrow input{
+    flex:1; min-width:0; border:1px solid var(--line-strong); border-radius:999px;
+    padding:7px 12px; font-size:12px; background:#0f172a; color:#fff; outline:none;
+  }
+  .chatrow input:focus{border-color:var(--cyan);}
+  .chatrow button{
+    border:1px solid #38bdf8; background:#0284c7; color:#fff;
+    border-radius:999px; padding:7px 13px; font-weight:700; font-size:12px; cursor:pointer;
+  }
+
+  @media (max-width: 960px){
+    html, body{height:auto; overflow:auto;}
+    .workspace{grid-template-columns:1fr; height:auto;}
+    .center-stage{height:380px;}
+    .right-panel{height:480px;}
+  }
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="brand-left">
+    <span class="badge">PT TITIAN INTI SURVEI</span>
+    <h1>Kantor Virtual <span>3D</span></h1>
+  </div>
+  <div class="top-controls">
+    <a class="home-btn" href="https://www.titianintisurvei.com/" title="Kembali ke Halaman Depan titianintisurvei.com">🏠 Home</a>
+    <button id="btnReceptionShortcut" class="primary">🛎️ Penerima Tamu</button>
+    <button id="btnTour">&#9654; Tur Otomatis</button>
+    <button id="btnOverview">Lihat Gedung</button>
+    <button id="btnFollow">Ikuti Agen</button>
+    <button id="btnRotate">Putar</button>
+    <button id="btnZoomOut">&minus;</button>
+    <button id="btnZoomIn">+</button>
+    <button id="btnAI">AI: Lokal</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="left-panel">
+    <div class="panel-label">Pilih Lantai Gedung</div>
+    <div class="floors" id="floorBtns"></div>
+
+    <div class="panel-label" style="margin-top:4px;">Ruangan &amp; Divisi</div>
+    <div class="zones" id="roomBtns"></div>
+
+    <div class="legend" id="legend"></div>
+  </aside>
+
+  <section class="center-stage">
+    <div id="scene-container"></div>
+    <div class="hud-top-left" id="caption">
+      <strong>Ruang Penerima Tamu</strong>
+      <span>Lantai 1 (Dasar) &middot; PENERIMA TAMU &amp; JASA</span>
+    </div>
+    <div class="live-dot"><i></i>LIVE &middot; <span id="liveCount">0</span> agen</div>
+    <div class="scene-hint">Geser putar &middot; scroll zoom &middot; klik ruangan atau agen</div>
+  </section>
+
+  <aside class="right-panel" id="rightPanel"></aside>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+var STATUS = {
+  WORKING:    {label:"WORKING",          color:"#22C55E", bg:"#15803D"},
+  PROCESSING: {label:"PROCESSING DATA",  color:"#38BDF8", bg:"#0369A1"},
+  WALKING:    {label:"WALKING",          color:"#F97316", bg:"#C2410C"},
+  ANALYZING:  {label:"ANALYZING",        color:"#8B5CF6", bg:"#6D28D9"},
+  MEETING:    {label:"MEETING",          color:"#EAB308", bg:"#A16207"},
+  APPROVAL:   {label:"NEED APPROVAL",    color:"#EF4444", bg:"#B91C1C"},
+  COMPLETED:  {label:"COMPLETED",        color:"#10B981", bg:"#047857"}
+};
+
+var FLOORS = [
+  { id:"lt1", name:"Lantai 1 (Dasar)", sub:"Penerima Tamu & Peralatan", y:0 },
+  { id:"lt2", name:"Lantai 2", sub:"7 Divisi Teknis & GIS", y:10 },
+  { id:"lt3", name:"Lantai 3", sub:"Dirut, Direktur & Keuangan", y:20 }
+];
+
+/* Pastikan tidak ada nama agen yang berulang di seluruh lantai.
+   Agen Lantai 2 memakai mode "work_cycle" (bergantian jalan memeriksa alat/papan tulis & duduk bekerja di meja) */
+var AREAS = [
+  /* ===== LANTAI 1 (DASAR): Lena, Ridho, Tulang, Arion ===== */
+  {
+    id:"reception", floor:0, name:"Ruang Penerima Tamu", tag:"PENERIMA TAMU & JASA",
+    color:"#38BDF8", dark:"#0369A1",
+    x0:-18, x1:-2, z0:-10, z1:10,
+    desc:"Meja penerima tamu, kursi-kursi tamu & lounge konsultasi PT Titian Inti Survei. Melayani pertanyaan pengunjung dan informasi layanan jasa.",
+    agents:[
+      {
+        name:"Lena", role:"Agen Penerima Tamu", gender:"F", status:"WORKING", mode:"stand", ax:-10, az:-3.4, rot:0,
+        reply:"Selamat datang di PT Titian Inti Survei! Saya Lena, Agen Penerima Tamu. Silakan duduk di kursi tamu yang tersedia atau tanyakan layanan survei & pemetaan kami."
+      },
+      {
+        name:"Ridho", role:"Konsultan Pelayanan Jasa", gender:"M", status:"WALKING", mode:"walk", route:[[-14,3.5],[-5,3.5],[-5,-6],[-14,-6]],
+        reply:"Halo, saya Ridho dari Pelayanan Jasa TIS. Saya siap membantu menyusun lingkup pekerjaan dan mengarahkan Anda ke tim spesialis Lantai 2 atau Direksi Lantai 3."
+      }
+    ]
+  },
+  {
+    id:"peralatan", floor:0, name:"Ruang Peralatan Survei", tag:"PERALATAN SURVEI & LIDAR",
+    color:"#8B5CF6", dark:"#6D28D9",
+    x0:-2, x1:18, z0:-10, z1:0,
+    desc:"Gudang & hanggar instrumen: Drone Mapping, Pesawat LiDAR (Fixed-Wing LiDAR UAV), GNSS RTK Geodetik, Total Station, dan Tripod.",
+    agents:[
+      {
+        name:"Tulang", role:"Koordinator Peralatan Survei", gender:"M", status:"WORKING", mode:"stand", ax:5, az:-6.5, rot:0,
+        reply:"Saya Tulang, koordinator peralatan survei. Di ruangan ini tersedia unit Drone Mapping, Pesawat LiDAR, GNSS RTK, dan Total Station yang siap diterbangkan/dimobilisasi."
+      }
+    ]
+  },
+  {
+    id:"operasional", floor:0, name:"Ruang Operasional Lapangan", tag:"OPERASIONAL & BRIEFING",
+    color:"#22C55E", dark:"#15803D",
+    x0:-2, x1:18, z0:0, z1:10,
+    desc:"Ruang koordinasi lapangan dengan meja operasional, kursi tamu briefing, dan papan tulis jadwal mobilisasi.",
+    agents:[
+      {
+        name:"Arion", role:"Koordinator Operasional", gender:"M", status:"MEETING", mode:"sit",
+        reply:"Saya Arion, Koordinator Operasional Lapangan. Kami mengatur jadwal keberangkatan tim dan target pengukuran harian di sini."
+      }
+    ]
+  },
+
+  /* ===== LANTAI 2 — 7 RUANGAN SPESIALIS (Agen bergerak jalan & duduk + 2 kursi tamu depan meja + alat survei + lemari + papan tulis) ===== */
+  {
+    id:"topografi", floor:1, name:"Ruangan Topografi", tag:"TOPOGRAFI",
+    color:"#38BDF8", dark:"#0369A1",
+    x0:-18, x1:-7.5, z0:-10, z1:-2.5,
+    desc:"Pengukuran situasi, elevasi, garis kontur, profil melintang/memanjang, dan model permukaan tanah. Dilengkapi Total Station, rambu ukur, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Eldat", role:"Spesialis Topografi", gender:"M", status:"WORKING",
+        mode:"work_cycle", walkPts:[[-15.8,-7.2],[-9.5,-7.2],[-9.5,-3.6],[-12.8,-5.1]],
+        reply:"Saya Eldat, Spesialis Topografi. Saya mengecek Total Station & papan tulis kontur lalu mengolah data elevasi di meja kerja."
+      }
+    ]
+  },
+  {
+    id:"bathimetri", floor:1, name:"Ruangan Bathimetri", tag:"BATHIMETRI",
+    color:"#06B6D4", dark:"#0E7490",
+    x0:-7.5, x1:3, z0:-10, z1:-2.5,
+    desc:"Survei pemeruman kedalaman perairan, peta dasar sungai/danau/pesisir. Dilengkapi unit Echo Sounder & transduser bathimetri, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Zulfahmi", role:"Spesialis Bathimetri", gender:"M", status:"PROCESSING",
+        mode:"work_cycle", walkPts:[[-5.8,-7.2],[1.2,-7.2],[1.2,-3.6],[-2.2,-5.1]],
+        reply:"Saya Zulfahmi, Spesialis Bathimetri. Saya memantau kalibrasi Echo Sounder dan memproses profil kedalaman perairan."
+      }
+    ]
+  },
+  {
+    id:"lidar", floor:1, name:"Ruangan LiDAR", tag:"LIDAR",
+    color:"#A855F7", dark:"#7E22CE",
+    x0:3, x1:18, z0:-10, z1:-2.5,
+    desc:"Pemrosesan point cloud 3D LiDAR & pemindaian laser terestris/udara. Dilengkapi Tripod 3D Laser Scanner LiDAR, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Yudiyo", role:"Spesialis LiDAR", gender:"M", status:"ANALYZING",
+        mode:"work_cycle", walkPts:[[4.8,-7.2],[10.2,-7.2],[10.2,-3.6],[7.5,-5.1]],
+        reply:"Saya Yudiyo, Spesialis LiDAR. Kami memeriksa sensor 3D Laser Scanner dan memproses point cloud berdensitas tinggi."
+      },
+      {
+        name:"Elon", role:"Analis Point Cloud 3D", gender:"M", status:"PROCESSING",
+        mode:"work_cycle", walkPts:[[16.2,-7.2],[11.5,-7.2],[11.5,-3.6],[13.8,-5.1]],
+        reply:"Saya Elon di divisi LiDAR. Saya meninjau skema klasifikasi di papan tulis dan menyusun model permukaan 3D."
+      }
+    ]
+  },
+  {
+    id:"drone", floor:1, name:"Ruangan Foto Udara Drone", tag:"FOTO UDARA DRONE",
+    color:"#0EA5E9", dark:"#0369A1",
+    x0:-18, x1:-6, z0:-2.5, z1:4.2,
+    desc:"Misi terbang UAV/drone, titik kontrol GCP, orthophoto resolusi tinggi, dan pemodelan DSM. Dilengkapi Drone Mapping, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Monz", role:"Spesialis Foto Udara Drone", gender:"M", status:"WORKING",
+        mode:"work_cycle", walkPts:[[-16.2,-0.8],[-8.0,-0.8],[-8.0,2.8],[-12.2,1.6]],
+        reply:"Saya Monz, Spesialis Foto Udara Drone. Saya menyiapkan rencana terbang drone di papan tulis dan mengolah mosaik orthophoto."
+      }
+    ]
+  },
+  {
+    id:"stakeout", floor:1, name:"Ruangan Stakeout", tag:"STAKEOUT",
+    color:"#F59E0B", dark:"#B45309",
+    x0:-6, x1:6, z0:-2.5, z1:4.2,
+    desc:"Pemasangan patok koordinat rencana di lapangan, batas persil, titik kontrol. Dilengkapi GNSS RTK Rover, prisma pole, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Betman", role:"Spesialis Stakeout", gender:"M", status:"WORKING",
+        mode:"work_cycle", walkPts:[[-4.2,-0.8],[4.2,-0.8],[4.2,2.8],[0,1.6]],
+        reply:"Saya Betman, Spesialis Stakeout. Saya memeriksa unit GNSS RTK & prisma pole lalu menyiapkan koordinat patok lapangan."
+      }
+    ]
+  },
+  {
+    id:"kadastral", floor:1, name:"Ruangan Kadastral Bidang Tanah", tag:"KADASTRAL BIDANG TANAH",
+    color:"#10B981", dark:"#047857",
+    x0:6, x1:18, z0:-2.5, z1:4.2,
+    desc:"Rekonstruksi batas bidang tanah, pemetaan persil kadastral, validasi topologi. Dilengkapi GNSS Geodetik & pita ukur baja, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Yudi", role:"Spesialis Kadastral Bidang Tanah", gender:"M", status:"ANALYZING",
+        mode:"work_cycle", walkPts:[[7.8,-0.8],[16.0,-0.8],[16.0,2.8],[11.8,1.6]],
+        reply:"Saya Yudi, Spesialis Kadastral Bidang Tanah. Saya memeriksa sketsa batas bidang di papan tulis dan memvalidasi luas persil."
+      }
+    ]
+  },
+  {
+    id:"arcgis", floor:1, name:"Ruangan ArcGIS", tag:"ARCGIS",
+    color:"#0284C7", dark:"#075985",
+    x0:-18, x1:18, z0:4.2, z1:10,
+    desc:"Analisis geospasial terpadu, geodatabase, overlay kawasan/HGU/aset, dan layout peta tematik ArcGIS. Dilengkapi GPS Handheld & plotter peta, lemari peralatan, dan papan tulis.",
+    agents:[
+      {
+        name:"Satria", role:"Spesialis ArcGIS", gender:"M", status:"PROCESSING",
+        mode:"work_cycle", walkPts:[[-14.5,5.5],[-4.0,5.5],[-4.0,8.8],[-9,7.8]],
+        reply:"Saya Satria di ruang ArcGIS. Kami mengelola geodatabase, analisis spasial, dan peta aset."
+      },
+      {
+        name:"Hero", role:"Analis Spasial ArcGIS", gender:"M", status:"WORKING",
+        mode:"work_cycle", walkPts:[[4.0,5.5],[14.5,5.5],[14.5,8.8],[9,7.8]],
+        reply:"Saya Hero di ruang ArcGIS. Saya memeriksa papan alur layer spasial dan menyusun layout peta tematik."
+      }
+    ]
+  },
+
+  /* ===== LANTAI 3 — SESUAI CORETAN LAYOUT + 2 KURSI DEPAN MEJA + SOFA & TV DI DIRUT & DIREKTUR ===== */
+  {
+    id:"dirut", floor:2, name:"Ruangan 1 — Direktur Utama", tag:"DIR UT • RENHARD SIAHAAN",
+    color:"#F97316", dark:"#C2410C",
+    x0:-18, x1:-2, z0:-10, z1:0,
+    desc:"Ruangan Direktur Utama PT Titian Inti Survei — Renhard Siahaan. Dilengkapi 2 kursi tamu depan meja, kursi sofa, TV dinding, dan WhatsApp langsung.",
+    waContact:{
+      name:"Renhard Siahaan",
+      title:"Direktur Utama PT Titian Inti Survei",
+      phoneDisplay:"081328505095",
+      waNumber:"6281328505095",
+      waText:"Halo Pak Renhard Siahaan (Direktur Utama PT Titian Inti Survei), saya ingin berkonsultasi mengenai layanan survei & pemetaan."
+    },
+    agents:[
+      {
+        name:"Renhard Siahaan", role:"Direktur Utama", gender:"M", status:"WORKING", mode:"sit",
+        reply:"Halo, saya Renhard Siahaan, Direktur Utama PT Titian Inti Survei. Hubungi langsung WhatsApp saya di 081328505095 atau pindai barcode pada panel ini."
+      }
+    ]
+  },
+  {
+    id:"direktur2", floor:2, name:"Ruangan 2 — Direktur", tag:"DIR • M. SYAIFUDIN",
+    color:"#0284c7", dark:"#0369a1",
+    x0:-18, x1:-2, z0:0, z1:10,
+    desc:"Ruangan Direktur PT Titian Inti Survei — M. Syaifudin. Dilengkapi 2 kursi tamu depan meja, kursi sofa, TV presentasi, dan WhatsApp langsung.",
+    waContact:{
+      name:"M. Syaifudin",
+      title:"Direktur PT Titian Inti Survei",
+      phoneDisplay:"081266046530",
+      waNumber:"6281266046530",
+      waText:"Halo Pak M. Syaifudin (Direktur PT Titian Inti Survei), saya ingin berdiskusi mengenai proyek survei & pemetaan."
+    },
+    agents:[
+      {
+        name:"M. Syaifudin", role:"Direktur", gender:"M", status:"WORKING", mode:"sit",
+        reply:"Halo, saya M. Syaifudin, Direktur PT Titian Inti Survei. Silakan hubungi WhatsApp saya di 081266046530 atau scan barcode di samping untuk koordinasi proyek."
+      }
+    ]
+  },
+  {
+    id:"keuangan", floor:2, name:"Ruangan 3 — Keuangan", tag:"KEUANGAN • RINA",
+    color:"#10B981", dark:"#047857",
+    x0:-2, x1:18, z0:-10, z1:10,
+    desc:"Ruang Bagian Keuangan PT Titian Inti Survei — dikelola oleh Rina. Dilengkapi 2 kursi tamu di depan setiap meja kerja, rak arsip, dan brankas.",
+    agents:[
+      {
+        name:"Rina", role:"Keuangan", gender:"F", status:"WORKING", mode:"sit",
+        reply:"Halo, saya Rina dari Bagian Keuangan PT Titian Inti Survei. Silakan duduk di kursi depan meja untuk konsultasi penawaran resmi, invoice, dan administrasi."
+      }
+    ]
+  }
+];
+
+/* Pastikan tidak ada nama agen yang berulang di seluruh lantai */
+(function ensureUniqueAgentNames(){
+  var fallbackPool = ["Dimas","Rizky","Fajar","Bagas","Galih","Nanda","Ilham","Reza","Gilang","Farhan","Taufik","Hendra","Bayu","Dika","Rian","Putra"];
+  var used = new Set();
+  var poolIdx = 0;
+  AREAS.forEach(function(area){
+    area.agents.forEach(function(ag){
+      var norm = ag.name.trim().toLowerCase();
+      if(used.has(norm)){
+        while(poolIdx < fallbackPool.length && used.has(fallbackPool[poolIdx].toLowerCase())){
+          poolIdx++;
+        }
+        var replacement = poolIdx < fallbackPool.length ? fallbackPool[poolIdx++] : (ag.name + "-" + (used.size + 1));
+        ag.reply = ag.reply.replace(ag.name, replacement);
+        ag.name = replacement;
+        norm = replacement.toLowerCase();
+      }
+      used.add(norm);
+    });
+  });
+})();
+
+AREAS.forEach(function(a){
+  a.gx = (a.x0 + a.x1) / 2;
+  a.gz = (a.z0 + a.z1) / 2;
+  a.w = a.x1 - a.x0;
+  a.d = a.z1 - a.z0;
+});
+
+/* ================= Chat & AI ================= */
+var CHATS = {};
+function agentKey(a, idx){ return a.id + ":" + idx; }
+function apiKey(){ try{ return localStorage.getItem("tis_openai_key") || ""; }catch(e){ return ""; } }
+function setApiKey(k){ try{ localStorage.setItem("tis_openai_key", k); }catch(e){} updateAIBtn(); }
+function clearApiKey(){ try{ localStorage.removeItem("tis_openai_key"); }catch(e){} updateAIBtn(); }
+function updateAIBtn(){
+  var b = document.getElementById("btnAI");
+  if(!b) return;
+  b.textContent = apiKey() ? "AI: OpenAI ✓" : "AI: Lokal";
+  b.classList.toggle("on", !!apiKey());
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function localReply(area, agent, text){
+  var t = " " + String(text).toLowerCase() + " ";
+  if (t.indexOf("renhard") !== -1 || t.indexOf("dirut") !== -1 || t.indexOf("utama") !== -1){
+    return "Direktur Utama PT Titian Inti Survei adalah Bapak Renhard Siahaan (Ruangan 1 Lantai 3). WhatsApp: 081328505095.";
+  }
+  if (t.indexOf("syaifudin") !== -1 || t.indexOf("direktur") !== -1 || t.indexOf("081266046530") !== -1){
+    return "Direktur PT Titian Inti Survei adalah Bapak M. Syaifudin (Ruangan 2 Lantai 3). WhatsApp: 081266046530.";
+  }
+  if (t.indexOf("wa") !== -1 || t.indexOf("whatsapp") !== -1 || t.indexOf("kontak") !== -1 || t.indexOf("hp") !== -1){
+    return "Kontak WhatsApp Direksi PT Titian Inti Survei:\n• Direktur Utama (Renhard Siahaan): 081328505095\n• Direktur (M. Syaifudin): 081266046530\nKlik ruangan masing-masing di Lantai 3 untuk barcode WhatsApp.";
+  }
+  if (t.indexOf("rina") !== -1 || t.indexOf("keuangan") !== -1 || t.indexOf("invoice") !== -1 || t.indexOf("harga") !== -1){
+    return "Bagian Keuangan berada di Ruangan 3 Lantai 3 bersama Ibu Rina untuk penawaran harga, invoice, dan administrasi pembayaran.";
+  }
+  if (t.indexOf("lantai 2") !== -1 || t.indexOf("spesialis") !== -1){
+    return "Tim teknis Lantai 2: Eldat (Topografi), Zulfahmi (Bathimetri), Yudiyo & Elon (LiDAR), Monz (Foto Udara Drone), Betman (Stakeout), Yudi (Kadastral Bidang Tanah), serta Satria & Hero (ArcGIS).";
+  }
+  if (t.indexOf("lantai 1") !== -1 || t.indexOf("drone") !== -1 || t.indexOf("pesawat") !== -1 || t.indexOf("lidar") !== -1){
+    return "Di Lantai 1 (Dasar) terdapat Lena & Ridho (Penerima Tamu & Jasa), Tulang (Ruang Peralatan Survei, Drone & Pesawat LiDAR), serta Arion (Operasional Lapangan).";
+  }
+  return "Saya " + agent.name + " (" + agent.role + ") di " + area.name + ". " + area.desc + " Silakan ajukan pertanyaan Anda.";
+}
+
+async function llmReply(area, agent, history, text){
+  var key = apiKey();
+  if(!key) return null;
+  var sys = "Kamu adalah " + agent.name + ", " + agent.role + " di " + area.name + " PT Titian Inti Survei (TIS). Jawab ramah, singkat, dan jelas dalam Bahasa Indonesia. Kontak WA Dirut Renhard Siahaan: 081328505095, Direktur M. Syaifudin: 081266046530.";
+  var msgs = [{role:"system", content: sys}];
+  history.forEach(function(m){ msgs.push({role: m.who==="me" ? "user" : "assistant", content: m.text}); });
+  msgs.push({role:"user", content: text});
+  var res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method:"POST",
+    headers:{"Content-Type":"application/json", "Authorization":"Bearer "+key},
+    body: JSON.stringify({model:"gpt-4o-mini", messages: msgs, temperature: 0.7, max_tokens: 350})
+  });
+  if(!res.ok) throw new Error("OpenAI " + res.status);
+  var data = await res.json();
+  return (data.choices && data.choices[0] && data.choices[0].message.content) || "";
+}
+
+/* ================= 3D Scene ================= */
+var FY = 0.42;
+var container = document.getElementById("scene-container");
+var renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.16;
+container.appendChild(renderer.domElement);
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9cd3e8);
+scene.fog = new THREE.Fog(0x9cd3e8, 150, 300);
+
+var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 700);
+camera.position.set(24, 26, 30);
+
+var controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 8;
+controls.maxDistance = 135;
+controls.maxPolarAngle = 1.45;
+controls.autoRotateSpeed = 1.0;
+
+scene.add(new THREE.HemisphereLight(0xf8fcff, 0x8d7b60, 1.38));
+var sun = new THREE.DirectionalLight(0xfff6e5, 1.85);
+sun.position.set(28, 54, 22);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -45; sun.shadow.camera.right = 45;
+sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45;
+sun.shadow.camera.far = 190;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+var fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.75);
+fillLight.position.set(-30, 40, -20);
+scene.add(fillLight);
+
+function std(color, o){
+  o = o || {};
+  return new THREE.MeshStandardMaterial(Object.assign({color: color, roughness: 0.72, metalness: 0.04}, o));
+}
+function addMesh(geo, material, x, y, z, parent){
+  var m = new THREE.Mesh(geo, material);
+  m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true;
+  (parent || scene).add(m);
+  return m;
+}
+function box(w,h,d,color,x,y,z,parent,op){ return addMesh(new THREE.BoxGeometry(w,h,d), std(color,op), x,y,z,parent); }
+function cyl(rt,rb,h,color,x,y,z,parent,seg){ return addMesh(new THREE.CylinderGeometry(rt,rb,h,seg||20), std(color), x,y,z,parent); }
+function sph(r,color,x,y,z,parent){ return addMesh(new THREE.SphereGeometry(r,16,12), std(color), x,y,z,parent); }
+
+function createWoodTexture(){
+  var c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#c88d55";
+  ctx.fillRect(0, 0, 512, 512);
+  var rows = 16, cols = 4;
+  var rh = 512 / rows, cw = 512 / cols;
+  var tones = ["#c5884e", "#cf945b", "#bc7f47", "#d69c63", "#b87a42"];
+  for(var r=0; r<rows; r++){
+    var offset = (r % 2) * (cw * 0.5);
+    for(var col=-1; col<=cols; col++){
+      ctx.fillStyle = tones[(r * 3 + col + 5) % tones.length];
+      ctx.fillRect(col * cw + offset + 1, r * rh + 1, cw - 2, rh - 2);
+    }
+  }
+  var tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(5, 3);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+var woodFloorMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.62, metalness: 0.04 });
+
+var ground = addMesh(new THREE.PlaneGeometry(340, 340), std(0x6db356, {roughness:0.95}), 0, 0, 0);
+ground.rotation.x = -Math.PI/2; ground.castShadow = false;
+box(52, 0.08, 5.2, 0xd6cfc2, 0, 0.04, 13.4, null);
+box(52, 0.08, 5.0, 0x374151, 0, 0.03, 18.6, null);
+
+function makeTree(x, z, s){
+  s = s || 1;
+  var g = new THREE.Group(); g.position.set(x, 0, z);
+  cyl(0.26*s, 0.35*s, 1.7*s, 0x7c4a21, 0, 0.85*s, 0, g);
+  var crownMat = new THREE.MeshStandardMaterial({color: 0x2e8b3c, roughness: 0.8, flatShading: true});
+  addMesh(new THREE.DodecahedronGeometry(1.5*s, 0), crownMat, 0, 2.5*s, 0, g);
+  addMesh(new THREE.DodecahedronGeometry(1.05*s, 0), crownMat, 0.9*s, 2.0*s, 0.35*s, g);
+  addMesh(new THREE.DodecahedronGeometry(0.95*s, 0), crownMat, -0.8*s, 2.1*s, -0.3*s, g);
+  scene.add(g);
+}
+function makeStreetLamp(x, z){
+  var g = new THREE.Group(); g.position.set(x, 0, z);
+  box(0.2, 3.8, 0.2, 0x1f2937, 0, 1.9, 0, g);
+  box(0.75, 0.14, 0.24, 0x1f2937, 0.3, 3.75, 0, g);
+  var bulb = box(0.48, 0.07, 0.2, 0xfef08a, 0.4, 3.66, 0, g);
+  bulb.material = std(0xfef08a, {emissive: 0xfde047, emissiveIntensity: 0.7});
+  scene.add(g);
+}
+[[-22,-8,1.15],[-10,-14,1.25],[4,-14,1.2],[16,-14,1.25],[23,-6,1.15],[23,6,1.1],[-22,6,1.1]].forEach(function(t){
+  makeTree(t[0], t[1], t[2]);
+});
+makeStreetLamp(-14, 15.6);
+makeStreetLamp(13, 15.6);
+
+function makeLabel(text, opt){
+  opt = opt || {};
+  var fs = opt.font || 48, pad = opt.pad || 20;
+  var c = document.createElement("canvas");
+  var ctx = c.getContext("2d");
+  ctx.font = "800 " + fs + "px 'Plus Jakarta Sans', system-ui, Arial, sans-serif";
+  var tw = ctx.measureText(text).width;
+  c.width = Math.ceil(tw + pad*2);
+  c.height = fs + pad*2;
+  ctx.font = "800 " + fs + "px 'Plus Jakarta Sans', system-ui, Arial, sans-serif";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = opt.bg || "rgba(15,23,42,0.92)";
+  ctx.beginPath();
+  var r = 18;
+  ctx.moveTo(r,0); ctx.arcTo(c.width,0,c.width,c.height,r); ctx.arcTo(c.width,c.height,0,c.height,r);
+  ctx.arcTo(0,c.height,0,0,r); ctx.arcTo(0,0,c.width,0,r); ctx.closePath();
+  ctx.fill();
+  if(opt.border){
+    ctx.strokeStyle = opt.border;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+  ctx.fillStyle = opt.fg || "#fff";
+  ctx.textAlign = "center";
+  ctx.fillText(text, c.width/2, c.height/2 + 2);
+  var tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false}));
+  var h = opt.h || 1.35;
+  sp.scale.set(h * c.width / c.height, h, 1);
+  return sp;
+}
+
+/* Dual-Pose Character Rig: Supports Smooth Transition Between Walking (Standing) and Sitting at Desk */
+function makeHybridPerson(x, z, shirt, rotY, parent, gender){
+  var g = new THREE.Group();
+  g.position.set(x, FY, z);
+  g.rotation.y = rotY || 0;
+
+  var legL = cyl(0.11, 0.13, 0.5, 0x1e293b, -0.13, 0.25, 0, g);
+  var legR = cyl(0.11, 0.13, 0.5, 0x1e293b, 0.13, 0.25, 0, g);
+  var body = cyl(0.27, 0.32, 0.68, shirt, 0, 0.85, 0, g);
+  var armL = cyl(0.08, 0.08, 0.52, shirt, -0.37, 0.88, 0, g);
+  var armR = cyl(0.08, 0.08, 0.52, shirt, 0.37, 0.88, 0, g);
+  var head = sph(0.24, 0xf2c89b, 0, 1.44, 0, g);
+  var hairColor = gender === "F" ? 0x3b2314 : 0x1e293b;
+  var hair = sph(0.25, hairColor, 0, 1.5, -0.03, g);
+  hair.scale.set(1, 0.78, 1);
+  var backHair = null;
+  if(gender === "F"){
+    backHair = box(0.4, 0.4, 0.18, hairColor, 0, 1.32, -0.15, g);
+  }
+
+  g.userData = { legL:legL, legR:legR, armL:armL, armR:armR, head:head, body:body, backHair:backHair };
+  (parent || scene).add(g);
+  return g;
+}
+
+function setPoseSitting(g, isSitting, phase){
+  var ud = g.userData;
+  if(!ud) return;
+  if(isSitting){
+    ud.body.position.y = 0.78;
+    ud.head.position.y = 1.30;
+    if(ud.backHair) ud.backHair.position.y = 1.18;
+    ud.legL.rotation.x = Math.PI / 2.2;
+    ud.legR.rotation.x = Math.PI / 2.2;
+    ud.legL.position.set(-0.12, 0.44, 0.16);
+    ud.legR.position.set(0.12, 0.44, 0.16);
+    var bob = Math.sin(phase) * 0.06;
+    ud.armL.position.set(-0.36, 0.82, 0.15);
+    ud.armR.position.set(0.36, 0.82, 0.15);
+    ud.armL.rotation.x = -0.55 - bob;
+    ud.armR.rotation.x = -0.55 + bob;
+  } else {
+    ud.body.position.y = 0.88;
+    ud.head.position.y = 1.48;
+    if(ud.backHair) ud.backHair.position.y = 1.36;
+    ud.legL.position.set(-0.13, 0.25, 0);
+    ud.legR.position.set(0.13, 0.25, 0);
+    ud.armL.position.set(-0.37, 0.88, 0);
+    ud.armR.position.set(0.37, 0.88, 0);
+  }
+}
+
+function makePlantPot(x, z, s, parent){
+  s = s || 0.85;
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  cyl(0.25*s, 0.2*s, 0.42*s, 0xb45309, 0, 0.21*s, 0, g);
+  var leafMat = new THREE.MeshStandardMaterial({color: 0x2f9e44, roughness: 0.75, flatShading: true});
+  addMesh(new THREE.DodecahedronGeometry(0.42*s, 0), leafMat, 0, 0.7*s, 0, g);
+  addMesh(new THREE.DodecahedronGeometry(0.28*s, 0), leafMat, 0.2*s, 0.94*s, 0.08*s, g);
+  (parent || scene).add(g);
+}
+
+function makeWallAC(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY+2.35, z); g.rotation.y = rotY || 0;
+  box(1.3, 0.34, 0.3, 0xf8fafc, 0, 0, 0, g);
+  box(1.1, 0.05, 0.04, 0x94a3b8, 0, -0.1, 0.15, g);
+  (parent || scene).add(g);
+}
+
+/* Lemari Peralatan / Arsip untuk setiap ruangan */
+function makeEquipmentCabinet(x, z, rotY, accent, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(1.35, 1.9, 0.46, 0x334155, 0, 0.95, 0, g);
+  box(1.25, 1.75, 0.04, 0x475569, 0, 0.95, 0.22, g);
+  /* Glass/panel doors + colored tool boxes inside */
+  box(0.54, 1.6, 0.03, 0x93c5fd, -0.31, 0.95, 0.24, g, {transparent:true, opacity:0.55});
+  box(0.54, 1.6, 0.03, 0x93c5fd, 0.31, 0.95, 0.24, g, {transparent:true, opacity:0.55});
+  box(0.42, 0.26, 0.3, accent || 0xf59e0b, -0.28, 0.55, 0.05, g);
+  box(0.42, 0.26, 0.3, 0x0284c7, 0.28, 1.15, 0.05, g);
+  (parent || scene).add(g);
+}
+
+function makeBookshelf(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(1.5, 2.0, 0.45, 0x6b3e1e, 0, 1.0, 0, g);
+  [0.45, 0.98, 1.52].forEach(function(y){
+    box(1.42, 0.05, 0.4, 0x8a5a33, 0, y, 0.03, g);
+  });
+  [0xef4444, 0x0284c7, 0x22c55e, 0xf59e0b].forEach(function(c, i){
+    box(0.22, 0.36, 0.28, c, -0.48 + i*0.32, 0.68, 0.03, g);
+    box(0.22, 0.36, 0.28, c, -0.48 + i*0.32, 1.2, 0.03, g);
+  });
+  (parent || scene).add(g);
+}
+
+function makeGuestChair(x, z, rotY, color, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(0.62, 0.09, 0.6, color || 0x0284c7, 0, 0.42, 0, g);
+  box(0.62, 0.54, 0.1, color || 0x0284c7, 0, 0.72, -0.25, g);
+  box(0.08, 0.24, 0.5, 0x1e293b, -0.28, 0.54, 0, g);
+  box(0.08, 0.24, 0.5, 0x1e293b, 0.28, 0.54, 0, g);
+  [[-0.24,-0.22],[0.24,-0.22],[-0.24,0.22],[0.24,0.22]].forEach(function(p){
+    box(0.05, 0.42, 0.05, 0x334155, p[0], 0.21, p[1], g);
+  });
+  (parent || scene).add(g);
+}
+
+/* Desk with Agent Chair + 2 Guest Chairs in Front of the Desk */
+function makeWorkstationWithVisitors(x, z, rotY, accent, parent, dual){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(2.35, 0.1, 1.15, 0xf3ead8, 0, 0.74, 0, g);
+  [[-1.05,-0.48],[1.05,-0.48],[-1.05,0.48],[1.05,0.48]].forEach(function(p){
+    box(0.08, 0.74, 0.08, 0x374151, p[0], 0.37, p[1], g);
+  });
+  var mx = dual ? -0.42 : 0;
+  box(0.88, 0.52, 0.06, 0x111827, mx, 1.1, -0.28, g);
+  var scr = box(0.8, 0.44, 0.02, accent || 0x38bdf8, mx, 1.1, -0.24, g);
+  scr.material = std(accent || 0x38bdf8, {emissive: accent || 0x38bdf8, emissiveIntensity: 0.45});
+  if(dual){
+    box(0.88, 0.52, 0.06, 0x111827, 0.42, 1.1, -0.28, g);
+    var scr2 = box(0.8, 0.44, 0.02, 0x7dd3fc, 0.42, 1.1, -0.24, g);
+    scr2.material = std(0x7dd3fc, {emissive: 0x38bdf8, emissiveIntensity: 0.45});
+  }
+  box(0.62, 0.04, 0.24, 0xe5e7eb, 0, 0.8, 0.08, g);
+  (parent || scene).add(g);
+
+  /* Agent office chair behind desk (z + 0.95) & 2 Visitor chairs in front of desk (z - 1.05) */
+  makeGuestChair(x, z + 0.95, Math.PI, 0x1e293b, parent);
+  makeGuestChair(x - 0.58, z - 1.05, 0, accent || 0x0284c7, parent);
+  makeGuestChair(x + 0.58, z - 1.05, 0, accent || 0x0284c7, parent);
+  return g;
+}
+
+function makeExecDeskWithVisitors(x, z, rotY, accent, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(3.0, 0.12, 1.3, 0x6b3e1e, 0, 0.76, 0, g);
+  box(2.85, 0.07, 1.18, 0xf3ead8, 0, 0.85, 0, g);
+  [[-1.3,-0.52],[1.3,-0.52],[-1.3,0.52],[1.3,0.52]].forEach(function(p){
+    box(0.12, 0.76, 0.12, 0x3b2412, p[0], 0.38, p[1], g);
+  });
+  [-0.68, 0.68].forEach(function(dx){
+    box(0.9, 0.52, 0.06, 0x111827, dx, 1.2, -0.34, g);
+    var s = box(0.82, 0.44, 0.02, accent || 0x38bdf8, dx, 1.2, -0.3, g);
+    s.material = std(accent || 0x38bdf8, {emissive: accent || 0x38bdf8, emissiveIntensity: 0.45});
+  });
+  (parent || scene).add(g);
+
+  /* 2 Kursi Tamu di depan meja eksekutif */
+  makeGuestChair(x - 0.72, z - 1.15, 0, accent || 0xf97316, parent);
+  makeGuestChair(x + 0.72, z - 1.15, 0, accent || 0xf97316, parent);
+  return g;
+}
+
+function makeRoundCoffeeTable(x, z, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  box(2.3, 0.03, 1.9, 0x991b1b, 0, 0.02, 0, g);
+  cyl(0.85, 0.85, 0.09, 0x7c4a21, 0, 0.6, 0, g);
+  cyl(0.12, 0.12, 0.6, 0x1f2937, 0, 0.3, 0, g);
+  cyl(0.42, 0.42, 0.05, 0x1f2937, 0, 0.04, 0, g);
+  (parent || scene).add(g);
+}
+
+function makeSofaLounge(x, z, rotY, sofaColor, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(2.1, 0.4, 0.82, sofaColor || 0x3b6998, 0, 0.28, 0, g);
+  box(2.1, 0.62, 0.2, sofaColor || 0x3b6998, 0, 0.62, -0.31, g);
+  box(0.2, 0.46, 0.82, sofaColor || 0x3b6998, -0.95, 0.5, 0, g);
+  box(0.2, 0.46, 0.82, sofaColor || 0x3b6998, 0.95, 0.5, 0, g);
+  (parent || scene).add(g);
+}
+
+/* TV Dinding / TV Stand untuk Ruangan Direktur Utama & Direktur */
+function makeWallTV(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(1.9, 0.45, 0.45, 0x3b2412, 0, 0.22, 0, g); /* TV cabinet */
+  box(2.1, 1.22, 0.08, 0x0f172a, 0, 1.35, 0, g); /* TV bezel */
+  var screen = box(1.96, 1.1, 0.03, 0x38bdf8, 0, 1.35, 0.04, g);
+  screen.material = std(0x38bdf8, {emissive: 0x0284c7, emissiveIntensity: 0.55});
+  (parent || scene).add(g);
+}
+
+function makeReceptionDesk(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(3.8, 0.98, 1.1, 0xf8fafc, 0, 0.49, 0, g);
+  box(3.9, 0.08, 1.2, 0x0284c7, 0, 1.0, 0, g);
+  box(0.85, 0.48, 0.06, 0x111827, -0.55, 1.26, -0.18, g);
+  var m = box(0.76, 0.4, 0.02, 0x38bdf8, -0.55, 1.26, -0.14, g);
+  m.material = std(0x38bdf8, {emissive: 0x38bdf8, emissiveIntensity: 0.5});
+  (parent || scene).add(g);
+}
+
+function makeWhiteboard(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(0.08, 1.85, 0.08, 0x374151, -1.05, 0.92, 0, g);
+  box(0.08, 1.85, 0.08, 0x374151, 1.05, 0.92, 0, g);
+  box(2.3, 1.32, 0.07, 0xffffff, 0, 1.35, 0, g);
+  box(2.42, 0.06, 0.13, 0x9ca3af, 0, 0.66, 0.03, g);
+  box(0.8, 0.05, 0.02, 0x0284c7, -0.45, 1.68, 0.04, g);
+  box(0.65, 0.05, 0.02, 0xef4444, -0.52, 1.42, 0.04, g);
+  box(0.9, 0.05, 0.02, 0x10b981, -0.4, 1.16, 0.04, g);
+  (parent || scene).add(g);
+}
+
+/* Specific Survey Equipment per Jobdesk */
+function makeTripodTotalStation(x, z, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  [0, 2.1, 4.2].forEach(function(a){
+    var leg = cyl(0.038, 0.028, 1.25, 0xf59e0b, 0, 0.62, 0, g);
+    leg.rotation.z = 0.34 * Math.cos(a); leg.rotation.x = 0.34 * Math.sin(a);
+  });
+  box(0.36, 0.3, 0.32, 0xfbbf24, 0, 1.34, 0, g);
+  (parent || scene).add(g);
+}
+
+function makeRambuUkur(x, z, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  box(0.12, 1.85, 0.05, 0xffffff, 0, 0.92, 0, g);
+  for(var y=0.25; y<1.75; y+=0.35){
+    box(0.13, 0.14, 0.06, 0xef4444, 0, y, 0, g);
+  }
+  (parent || scene).add(g);
+}
+
+function makeBathymetryEchoSounder(x, z, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  box(0.65, 0.45, 0.45, 0x0e7490, 0, 0.22, 0, g); /* Pelican rugged case */
+  cyl(0.05, 0.05, 1.35, 0x94a3b8, 0.45, 0.68, 0, g); /* Transducer pole */
+  cyl(0.18, 0.18, 0.12, 0x06b6d4, 0.45, 0.08, 0, g); /* Sonar transducer head */
+  (parent || scene).add(g);
+}
+
+function makeLidarScannerTripod(x, z, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  [0, 2.1, 4.2].forEach(function(a){
+    var leg = cyl(0.038, 0.028, 1.25, 0x334155, 0, 0.62, 0, g);
+    leg.rotation.z = 0.34 * Math.cos(a); leg.rotation.x = 0.34 * Math.sin(a);
+  });
+  cyl(0.18, 0.18, 0.36, 0x111827, 0, 1.38, 0, g);
+  var mirror = box(0.16, 0.22, 0.16, 0xa855f7, 0, 1.4, 0, g);
+  mirror.material = std(0xa855f7, {emissive: 0x9333ea, emissiveIntensity: 0.6});
+  (parent || scene).add(g);
+}
+
+function makeGnssRover(x, z, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z);
+  cyl(0.03, 0.03, 1.5, 0xf1f5f9, 0, 0.75, 0, g);
+  cyl(0.2, 0.2, 0.14, 0x0284c7, 0, 1.56, 0, g);
+  (parent || scene).add(g);
+}
+
+function makeDroneUnit(x, z, yOffset, parent){
+  var g = new THREE.Group(); g.position.set(x, FY + (yOffset || 0.82), z);
+  box(0.52, 0.15, 0.52, 0x1f2937, 0, 0, 0, g);
+  box(0.26, 0.09, 0.26, 0xf97316, 0, 0.09, 0, g);
+  [[-0.42,-0.42],[0.42,-0.42],[-0.42,0.42],[0.42,0.42]].forEach(function(p){
+    var arm = box(0.42, 0.04, 0.06, 0x4b5563, p[0]*0.65, 0, p[1]*0.65, g);
+    arm.rotation.y = Math.atan2(p[1], p[0]);
+    cyl(0.23, 0.23, 0.02, 0x38bdf8, p[0], 0.05, p[1], g);
+  });
+  (parent || scene).add(g);
+}
+
+function makePlotterUnit(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  box(1.5, 0.95, 0.65, 0x1e293b, 0, 0.48, 0, g);
+  box(1.3, 0.05, 0.45, 0xffffff, 0, 0.98, 0.15, g);
+  (parent || scene).add(g);
+}
+
+function makeLidarAircraft(x, z, rotY, parent){
+  var g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = rotY || 0;
+  cyl(0.06, 0.18, 0.88, 0x334155, 0, 0.44, 0, g);
+  var fuse = cyl(0.16, 0.11, 2.3, 0xf8fafc, 0, 0.95, 0, g);
+  fuse.rotation.x = Math.PI/2;
+  var nose = addMesh(new THREE.ConeGeometry(0.16, 0.45, 16), std(0x0284c7), 0, 0.95, 1.35, g);
+  nose.rotation.x = Math.PI/2;
+  box(3.4, 0.06, 0.46, 0xf8fafc, 0, 0.98, 0.15, g);
+  box(3.45, 0.07, 0.12, 0xf97316, 0, 0.99, 0.32, g);
+  var tailL = box(0.75, 0.05, 0.25, 0x0284c7, -0.32, 1.15, -0.95, g);
+  tailL.rotation.z = 0.55;
+  var tailR = box(0.75, 0.05, 0.25, 0x0284c7, 0.32, 1.15, -0.95, g);
+  tailR.rotation.z = -0.55;
+  cyl(0.15, 0.15, 0.22, 0x111827, 0, 0.78, 0.25, g);
+  var lens = cyl(0.1, 0.1, 0.05, 0x38bdf8, 0, 0.67, 0.25, g);
+  lens.material = std(0x38bdf8, {emissive: 0x38bdf8, emissiveIntensity: 0.7});
+  var lbl = makeLabel("PESAWAT LiDAR UAV", {bg:"#0f172a", fg:"#38bdf8", h:0.48, font:34});
+  lbl.position.set(0, 1.75, 0);
+  g.add(lbl);
+  (parent || scene).add(g);
+}
+
+function buildWalls(g, hasDoor){
+  var W = 0xf2ead9;
+  box(36, 2.8, 0.38, W, 0, FY+1.4, -10, g);
+  if(hasDoor){
+    box(13, 1.25, 0.38, W, -11.5, FY+0.62, 10, g);
+    box(17, 1.25, 0.38, W, 9.5, FY+0.62, 10, g);
+  } else {
+    box(36, 1.25, 0.38, W, 0, FY+0.62, 10, g);
+  }
+  box(0.38, 2.8, 20, W, -18, FY+1.4, 0, g);
+  box(0.38, 2.8, 20, W, 18, FY+1.4, 0, g);
+
+  [-12, 0, 12].forEach(function(wx){
+    box(3.8, 1.55, 0.12, 0x374151, wx, FY+1.65, -9.84, g);
+    var gl = box(3.5, 1.35, 0.14, 0x93c5fd, wx, FY+1.65, -9.82, g);
+    gl.castShadow = false;
+    makeWallAC(wx + 3.6, -9.68, 0, g);
+  });
+  [-5, 5].forEach(function(wz){
+    box(0.12, 1.55, 3.6, 0x374151, -17.84, FY+1.65, wz, g);
+    box(0.14, 1.35, 3.3, 0x93c5fd, -17.82, FY+1.65, wz, g);
+    box(0.12, 1.55, 3.6, 0x374151, 17.84, FY+1.65, wz, g);
+    box(0.14, 1.35, 3.3, 0x93c5fd, 17.82, FY+1.65, wz, g);
+  });
+}
+
+function buildPartitions(g, fi){
+  var P = 0xe8dec8;
+  if(fi === 0){
+    box(0.28, 1.35, 20, P, -2, FY+0.68, 0, g);
+    box(20, 0.28, 1.35, P, 8, FY+0.68, 0, g);
+  } else if(fi === 1){
+    box(0.28, 1.25, 7.5, P, -7.5, FY+0.62, -6.25, g);
+    box(0.28, 1.25, 7.5, P, 3, FY+0.62, -6.25, g);
+    box(0.28, 1.25, 6.7, P, -6, FY+0.62, 0.85, g);
+    box(0.28, 1.25, 6.7, P, 6, FY+0.62, 0.85, g);
+    box(36, 0.28, 1.25, P, 0, FY+0.62, -2.5, g);
+    box(36, 0.28, 1.25, P, 0, FY+0.62, 4.2, g);
+  } else {
+    box(0.32, 1.55, 20, P, -2, FY+0.78, 0, g);
+    box(16, 0.32, 1.55, P, -10, FY+0.78, 0, g);
+  }
+}
+
+/* ================= Agent Simulation (Walk + Sit Cycle on Floor 2) ================= */
+var SIM = [];
+var agentHit = [];
+var areaMeshes = [];
+var followSim = null;
+var overviewMode = false;
+
+function statusTexture(key){
+  var st = STATUS[key] || STATUS.WORKING;
+  return makeLabel(st.label, {bg: st.bg, fg:"#fff", h:0.56, font:38}).material.map;
+}
+function setAgentStatus(sim, key){
+  if(!sim || sim.status === key) return;
+  sim.status = key;
+  sim.data.status = key;
+  if(sim.statusSpr){
+    var old = sim.statusSpr.material.map;
+    sim.statusSpr.material.map = statusTexture(key);
+    sim.statusSpr.material.needsUpdate = true;
+    if(old && old.dispose) old.dispose();
+  }
+}
+
+function registerAgent(data, area, group, seatInfo){
+  var baseStatus = (data.mode === "walk" || data.mode === "work_cycle") ? "WORKING" : (data.status || "WORKING");
+  var nameSpr = makeLabel(data.name, {bg:"#0f172a", fg:"#ffffff", border:"#38bdf8", h:0.96, font:46});
+  nameSpr.position.set(0, 2.55, 0);
+  group.add(nameSpr);
+  var statusSpr = makeLabel((STATUS[baseStatus]||STATUS.WORKING).label, {bg:(STATUS[baseStatus]||STATUS.WORKING).bg, fg:"#fff", h:0.56, font:38});
+  statusSpr.position.set(0, 3.28, 0);
+  group.add(statusSpr);
+
+  var pts = (data.walkPts || data.route || []).map(function(p){ return {x:p[0], z:p[1]}; });
+  var sim = {
+    data: data, area: area, group: group,
+    statusSpr: statusSpr,
+    mode: data.mode || "stand",
+    seatInfo: seatInfo || null,
+    route: pts,
+    wp: 0,
+    state: (data.mode === "work_cycle") ? "sitting" : "idle",
+    pauseT: 2 + Math.random()*4,
+    task: null, taskT: 0, completeT: 0,
+    phase: Math.random()*6.28,
+    baseStatus: baseStatus,
+    status: baseStatus,
+    speed: 1.35
+  };
+  group.traverse(function(o){ o.userData.simRef = sim; agentHit.push(o); });
+  SIM.push(sim);
+  return sim;
+}
+
+function placeAgents(area, g, seats){
+  var si = 0;
+  area.agents.forEach(function(ag){
+    var grp, sInfo = null;
+    if((ag.mode === "sit" || ag.mode === "work_cycle") && seats.length){
+      sInfo = seats[si % seats.length]; si++;
+      grp = makeHybridPerson(sInfo.x, sInfo.z, area.color, sInfo.rot, g, ag.gender);
+      setPoseSitting(grp, true, 0);
+    } else if(ag.mode === "walk" && ag.route && ag.route.length){
+      grp = makeHybridPerson(ag.route[0][0], ag.route[0][1], area.color, 0, g, ag.gender);
+      setPoseSitting(grp, false, 0);
+    } else {
+      grp = makeHybridPerson(ag.ax || area.gx, ag.az || area.gz, area.color, ag.rot || 0, g, ag.gender);
+      setPoseSitting(grp, false, 0);
+    }
+    registerAgent(ag, area, grp, sInfo);
+  });
+}
+
+function buildRoom(area, g){
+  var tint = addMesh(
+    new THREE.PlaneGeometry(area.w - 0.5, area.d - 0.5),
+    std(area.color, {transparent:true, opacity:0.14, roughness:0.8}),
+    area.gx, FY+0.02, area.gz, g
+  );
+  tint.rotation.x = -Math.PI/2;
+  tint.castShadow = false;
+  tint.userData.areaId = area.id;
+  areaMeshes.push(tint);
+
+  var lab = makeLabel(area.tag, {bg: area.dark, fg:"#fff", border:"#ffffff", h:1.25, font:44});
+  lab.position.set(area.gx, FY+4.25, area.gz);
+  g.add(lab);
+
+  var seats = [];
+  var seatAt = function(x, z, rot){ seats.push({x:x, z:z, rot:rot}); };
+
+  if(area.id === "reception"){
+    makeReceptionDesk(-10, -5.6, 0, g);
+    makeRoundCoffeeTable(-10, 3.8, g);
+    makeSofaLounge(-14.6, 3.8, 1.57, 0x3b6998, g);
+    makeSofaLounge(-5.4, 3.8, -1.57, 0xf97316, g);
+    makeGuestChair(-11.4, -2.2, Math.PI, 0x0284c7, g);
+    makeGuestChair(-8.6, -2.2, Math.PI, 0x0284c7, g);
+    makeGuestChair(-11.4, 6.8, Math.PI, 0xf97316, g);
+    makeGuestChair(-8.6, 6.8, Math.PI, 0xf97316, g);
+    makeBookshelf(-16.5, -8.2, 1.57, g);
+    makePlantPot(-16.5, -2.5, 0.85, g);
+    makePlantPot(-3.5, -8.5, 0.85, g);
+  } else if(area.id === "peralatan"){
+    makeBookshelf(3.5, -8.8, 0, g);
+    makeBookshelf(10.5, -8.8, 0, g);
+    makeTripodTotalStation(2.2, -5.2, g);
+    makeGnssRover(4.6, -5.2, g);
+    makeLidarAircraft(12.2, -6.2, -0.45, g);
+    makeWorkstationWithVisitors(8.5, -2.0, 0, 0x8b5cf6, g, false);
+    makeDroneUnit(8.5, -2.0, 0.82, g);
+    makeDroneUnit(15.2, -2.2, 0.25, g);
+    makePlantPot(16.5, -8.5, 0.85, g);
+  } else if(area.id === "operasional"){
+    makeWorkstationWithVisitors(5.5, 4.2, 0, 0x22c55e, g, true);
+    seatAt(5.5, 5.15, Math.PI);
+    makeGuestChair(4.2, 7.6, Math.PI, 0x0d9488, g);
+    makeGuestChair(6.8, 7.6, Math.PI, 0x0d9488, g);
+    makeWhiteboard(14.5, 5.2, -Math.PI/2, g);
+    makePlantPot(16.5, 8.5, 0.85, g);
+  } else if(area.id === "topografi"){
+    /* Ruangan Topografi: Meja + 2 Kursi Depan Meja + Total Station & Rambu Ukur + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(-12.8, -6.0, 0, area.color, g, true);
+    seatAt(-12.8, -5.05, Math.PI);
+    makeTripodTotalStation(-16.5, -7.2, g);
+    makeRambuUkur(-15.2, -8.5, g);
+    makeEquipmentCabinet(-16.8, -4.2, 1.57, area.color, g);
+    makeWhiteboard(-9.2, -8.8, 0, g);
+  } else if(area.id === "bathimetri"){
+    /* Ruangan Bathimetri: Meja + 2 Kursi Depan Meja + Echo Sounder & Transducer + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(-2.2, -6.0, 0, area.color, g, true);
+    seatAt(-2.2, -5.05, Math.PI);
+    makeBathymetryEchoSounder(-6.0, -7.2, g);
+    makeEquipmentCabinet(-6.5, -4.2, 1.57, area.color, g);
+    makeWhiteboard(1.2, -8.8, 0, g);
+  } else if(area.id === "lidar"){
+    /* Ruangan LiDAR: 2 Meja + 2 Kursi Depan Meja + 3D Laser Scanner Tripod + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(7.5, -6.0, 0, area.color, g, true);
+    seatAt(7.5, -5.05, Math.PI);
+    makeWorkstationWithVisitors(13.8, -6.0, 0, area.color, g, true);
+    seatAt(13.8, -5.05, Math.PI);
+    makeLidarScannerTripod(4.3, -7.2, g);
+    makeEquipmentCabinet(17.1, -4.4, -Math.PI/2, area.color, g);
+    makeWhiteboard(10.6, -9.1, 0, g);
+  } else if(area.id === "drone"){
+    /* Ruangan Foto Udara Drone: Meja + 2 Kursi Depan Meja + Drone Unit + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(-12.2, 1.2, 0, area.color, g, true);
+    seatAt(-12.2, 2.15, Math.PI);
+    makeDroneUnit(-8.2, 1.2, 0.4, g);
+    makeEquipmentCabinet(-17.0, 0.8, 1.57, area.color, g);
+    makeWhiteboard(-12.2, -1.7, 0, g);
+  } else if(area.id === "stakeout"){
+    /* Ruangan Stakeout: Meja + 2 Kursi Depan Meja + GNSS RTK Rover & Rambu Ukur + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(0, 1.2, 0, area.color, g, true);
+    seatAt(0, 2.15, Math.PI);
+    makeGnssRover(4.4, 1.4, g);
+    makeRambuUkur(5.1, 1.4, g);
+    makeEquipmentCabinet(-5.0, 0.8, 1.57, area.color, g);
+    makeWhiteboard(0, -1.7, 0, g);
+  } else if(area.id === "kadastral"){
+    /* Ruangan Kadastral Bidang Tanah: Meja + 2 Kursi Depan Meja + GNSS Geodetik + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(11.8, 1.2, 0, area.color, g, true);
+    seatAt(11.8, 2.15, Math.PI);
+    makeGnssRover(7.4, 1.4, g);
+    makeEquipmentCabinet(17.0, 0.8, -Math.PI/2, area.color, g);
+    makeWhiteboard(11.8, -1.7, 0, g);
+  } else if(area.id === "arcgis"){
+    /* Ruangan ArcGIS: Meja + 2 Kursi Depan Meja + Plotter Peta & GNSS + Lemari + Papan Tulis */
+    makeWorkstationWithVisitors(-9, 7.2, 0, area.color, g, true);
+    seatAt(-9, 8.15, Math.PI);
+    makeWorkstationWithVisitors(9, 7.2, 0, area.color, g, true);
+    seatAt(9, 8.15, Math.PI);
+    makePlotterUnit(0, 7.6, 0, g);
+    makeEquipmentCabinet(-17.0, 7.0, 1.57, area.color, g);
+    makeEquipmentCabinet(17.0, 7.0, -Math.PI/2, area.color, g);
+    makeWhiteboard(-4.2, 4.9, 0, g);
+    makeWhiteboard(4.2, 4.9, 0, g);
+  } else if(area.id === "dirut"){
+    /* Lantai 3 Ruangan 1: Direktur Utama Renhard Siahaan + 2 Kursi Depan Meja + Sofa + TV */
+    makeExecDeskWithVisitors(-10, -5.2, 0, 0xf97316, g);
+    seatAt(-10, -4.1, Math.PI);
+    makeSofaLounge(-14.6, -2.2, 1.57, 0x3b6998, g);
+    makeWallTV(-4.2, -2.5, -Math.PI/2, g);
+    makeBookshelf(-16.4, -7.8, 1.57, g);
+    makePlantPot(-4, -8.5, 0.85, g);
+  } else if(area.id === "direktur2"){
+    /* Lantai 3 Ruangan 2: Direktur M. Syaifudin + 2 Kursi Depan Meja + Sofa + TV */
+    makeExecDeskWithVisitors(-10, 4.2, 0, 0x0284c7, g);
+    seatAt(-10, 5.3, Math.PI);
+    makeSofaLounge(-14.6, 7.5, 1.57, 0x0f766e, g);
+    makeWallTV(-4.2, 7.2, -Math.PI/2, g);
+    makePlantPot(-16.4, 2.0, 0.85, g);
+  } else if(area.id === "keuangan"){
+    /* Lantai 3 Ruangan 3: Keuangan (Rina) + 2 Kursi Depan Setiap Meja */
+    makeWorkstationWithVisitors(8, -4.8, 0, 0x10b981, g, true);
+    seatAt(8, -3.85, Math.PI);
+    makeWorkstationWithVisitors(8, 3.6, 0, 0x10b981, g, true);
+    makeBookshelf(16.4, -7.2, -Math.PI/2, g);
+    makeBookshelf(16.4, -1.5, -Math.PI/2, g);
+    box(0.95, 1.2, 0.75, 0x374151, 2.2, FY+0.6, -8.2, g);
+    makePlantPot(2.2, 8.2, 0.85, g);
+    makePlantPot(16.2, 8.2, 0.85, g);
+  }
+
+  placeAgents(area, g, seats);
+}
+
+var floorGroups = [];
+FLOORS.forEach(function(f, fi){
+  var g = new THREE.Group();
+  g.position.set(0, f.y, 0);
+  addMesh(new THREE.BoxGeometry(36, 0.8, 20), woodFloorMat, 0, 0, 0, g);
+  box(37.0, 0.22, 21.0, 0xd6cfc2, 0, -0.14, 0, g);
+  buildWalls(g, fi === 0);
+  buildPartitions(g, fi);
+  AREAS.filter(function(a){ return a.floor === fi; }).forEach(function(a){ buildRoom(a, g); });
+  g.visible = (fi === 0);
+  scene.add(g);
+  floorGroups.push(g);
+});
+document.getElementById("liveCount").textContent = String(SIM.length);
+
+/* ================= Animation Loop (Walk + Sit Cycle) ================= */
+var _v = new THREE.Vector3();
+function updateAgents(dt){
+  SIM.forEach(function(sim){
+    var g = sim.group;
+    var ud = g.userData || {};
+    sim.phase += dt * (sim.state === "walking" ? 7 : 2.1);
+
+    if(sim.mode === "walk" && sim.route.length > 0){
+      if(sim.state === "walking"){
+        setPoseSitting(g, false, sim.phase);
+        var tgt = sim.route[sim.wp];
+        var dx = tgt.x - g.position.x, dz = tgt.z - g.position.z;
+        var dist = Math.hypot(dx, dz);
+        var step = sim.speed * dt;
+        if(dist <= Math.max(step, 0.25)){
+          g.position.x = tgt.x; g.position.z = tgt.z;
+          sim.wp = (sim.wp + 1) % sim.route.length;
+          sim.state = "idle";
+          sim.pauseT = 2 + Math.random()*3;
+          setAgentStatus(sim, sim.task ? "PROCESSING" : sim.baseStatus);
+        } else {
+          var nx = dx / dist, nz = dz / dist;
+          g.position.x += nx * step;
+          g.position.z += nz * step;
+          g.rotation.y = Math.atan2(nx, nz);
+          g.position.y = FY + Math.abs(Math.sin(sim.phase)) * 0.05;
+          var sw = Math.sin(sim.phase) * 0.4;
+          ud.legL.rotation.x = sw;
+          ud.legR.rotation.x = -sw;
+          ud.armL.rotation.x = -sw * 0.6;
+          ud.armR.rotation.x = sw * 0.6;
+          if(sim.status !== "WALKING") setAgentStatus(sim, "WALKING");
+        }
+      } else {
+        g.position.y = FY;
+        setPoseSitting(g, false, sim.phase);
+        ud.legL.rotation.x = 0; ud.legR.rotation.x = 0;
+        sim.pauseT -= dt;
+        if(sim.pauseT <= 0) sim.state = "walking";
+      }
+    } else if(sim.mode === "work_cycle" && sim.route.length > 0){
+      /* Floor 2 Specialists: Alternate between Sitting at Desk & Walking to Inspect Tools/Whiteboard */
+      if(sim.state === "sitting"){
+        if(sim.seatInfo){
+          g.position.set(sim.seatInfo.x, FY, sim.seatInfo.z);
+          g.rotation.y = sim.seatInfo.rot;
+        }
+        setPoseSitting(g, true, sim.phase);
+        ud.head.rotation.y = Math.sin(sim.phase * 0.4) * 0.28;
+        sim.pauseT -= dt;
+        if(sim.pauseT <= 0){
+          sim.state = "walking";
+          sim.wp = 0;
+        }
+      } else if(sim.state === "walking"){
+        setPoseSitting(g, false, sim.phase);
+        var tgt2 = sim.route[sim.wp];
+        var dx2 = tgt2.x - g.position.x, dz2 = tgt2.z - g.position.z;
+        var dist2 = Math.hypot(dx2, dz2);
+        var step2 = sim.speed * dt;
+        if(dist2 <= Math.max(step2, 0.22)){
+          g.position.x = tgt2.x; g.position.z = tgt2.z;
+          if(sim.wp < sim.route.length - 1){
+            sim.wp++;
+            sim.state = "inspecting";
+            sim.pauseT = 1.8 + Math.random()*2;
+            setAgentStatus(sim, "ANALYZING");
+          } else {
+            /* Returned to desk seat */
+            sim.state = "sitting";
+            sim.pauseT = 5 + Math.random()*5;
+            setAgentStatus(sim, sim.task ? "PROCESSING" : sim.baseStatus);
+          }
+        } else {
+          var nx2 = dx2 / dist2, nz2 = dz2 / dist2;
+          g.position.x += nx2 * step2;
+          g.position.z += nz2 * step2;
+          g.rotation.y = Math.atan2(nx2, nz2);
+          g.position.y = FY + Math.abs(Math.sin(sim.phase)) * 0.05;
+          var sw2 = Math.sin(sim.phase) * 0.4;
+          ud.legL.rotation.x = sw2;
+          ud.legR.rotation.x = -sw2;
+          ud.armL.rotation.x = -sw2 * 0.6;
+          ud.armR.rotation.x = sw2 * 0.6;
+          if(sim.status !== "WALKING") setAgentStatus(sim, "WALKING");
+        }
+      } else {
+        /* Inspecting equipment or whiteboard */
+        g.position.y = FY;
+        setPoseSitting(g, false, sim.phase);
+        ud.legL.rotation.x = 0; ud.legR.rotation.x = 0;
+        ud.armR.rotation.x = -0.35 + Math.sin(sim.phase) * 0.1;
+        sim.pauseT -= dt;
+        if(sim.pauseT <= 0){
+          sim.state = "walking";
+        }
+      }
+    } else {
+      g.position.y = FY;
+      if(sim.mode === "sit"){
+        setPoseSitting(g, true, sim.phase);
+      } else {
+        setPoseSitting(g, false, sim.phase);
+        ud.legL.rotation.x = 0; ud.legR.rotation.x = 0;
+        ud.armR.rotation.x = Math.sin(sim.phase) * 0.08;
+        ud.armL.rotation.x = Math.sin(sim.phase + 1) * 0.08;
+      }
+      if(ud.head) ud.head.rotation.y = Math.sin(sim.phase * 0.4) * 0.3;
+    }
+
+    if(sim.task){
+      sim.taskT -= dt;
+      if(sim.taskT <= 0){
+        sim.task = null;
+        sim.completeT = 4;
+        setAgentStatus(sim, "COMPLETED");
+      }
+    } else if(sim.completeT > 0){
+      sim.completeT -= dt;
+      if(sim.completeT <= 0) setAgentStatus(sim, sim.baseStatus);
+    }
+  });
+  if(followSim && followSim.group){
+    followSim.group.getWorldPosition(_v);
+    controls.target.lerp(_v, Math.min(1, dt*3));
+  }
+}
+
+function resize(){
+  var w = container.clientWidth, h = container.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener("resize", resize);
+resize();
+
+var lastT = performance.now();
+function animate(now){
+  requestAnimationFrame(animate);
+  var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+  lastT = now;
+  updateAgents(dt);
+  controls.update();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+
+/* ================= UI & Navigation ================= */
+var curFloor = 0, curArea = 0, curAgent = 0;
+var rightPanel = document.getElementById("rightPanel");
+var caption = document.getElementById("caption");
+var btnOverview = document.getElementById("btnOverview");
+var btnFollow = document.getElementById("btnFollow");
+
+document.getElementById("legend").innerHTML = Object.keys(STATUS).map(function(k){
+  var s = STATUS[k];
+  return '<span><i style="background:'+s.color+'"></i>'+s.label+'</span>';
+}).join("");
+
+function findSim(area, agent){
+  for(var i=0;i<SIM.length;i++){
+    if(SIM[i].area === area && SIM[i].data === agent) return SIM[i];
+  }
+  return null;
+}
+
+function flyTo(target, pos, dur){
+  dur = dur || 750;
+  var fromT = controls.target.clone(), toT = target.clone();
+  var fromP = camera.position.clone(), toP = pos.clone();
+  var start = performance.now();
+  controls.enabled = false;
+  function tick(now){
+    var k = Math.min(1, (now - start) / dur);
+    var e = 1 - Math.pow(1 - k, 3);
+    controls.target.lerpVectors(fromT, toT, e);
+    camera.position.lerpVectors(fromP, toP, e);
+    if(k < 1) requestAnimationFrame(tick);
+    else controls.enabled = true;
+  }
+  requestAnimationFrame(tick);
+}
+
+function dolly(f){
+  var off = camera.position.clone().sub(controls.target);
+  off.multiplyScalar(f);
+  var len = Math.max(controls.minDistance, Math.min(controls.maxDistance, off.length()));
+  off.setLength(len);
+  camera.position.copy(controls.target).add(off);
+}
+
+function focusFloor(fi){
+  var fy = FLOORS[fi].y;
+  flyTo(new THREE.Vector3(0, fy, 0), new THREE.Vector3(24, fy+26, 30), 750);
+}
+function focusArea(a){
+  var fy = FLOORS[a.floor].y;
+  var t = new THREE.Vector3(a.gx, fy+FY, a.gz);
+  flyTo(t, t.clone().add(new THREE.Vector3(11, 13, 14)), 750);
+}
+function focusAgent(agent){
+  var sim = findSim(AREAS[curArea], agent);
+  if(!sim) return;
+  var wp = new THREE.Vector3();
+  sim.group.getWorldPosition(wp);
+  flyTo(wp, wp.clone().add(new THREE.Vector3(6, 5.5, 7)), 750);
+}
+
+var tourTimer = null, tourIdx = 0;
+function stopTour(){
+  if(tourTimer){ clearInterval(tourTimer); tourTimer = null; }
+  var bt = document.getElementById("btnTour");
+  bt.innerHTML = "&#9654; Tur Otomatis";
+  bt.classList.remove("on");
+}
+
+function setOverview(on){
+  overviewMode = on;
+  if(on){
+    floorGroups.forEach(function(g){ g.visible = true; });
+    btnOverview.textContent = "Per Lantai";
+    btnOverview.classList.add("on");
+    stopTour();
+    flyTo(new THREE.Vector3(0, 10, 0), new THREE.Vector3(42, 42, 48), 900);
+  } else {
+    btnOverview.textContent = "Lihat Gedung";
+    btnOverview.classList.remove("on");
+    setFloor(curFloor);
+  }
+}
+btnOverview.onclick = function(){ setOverview(!overviewMode); };
+
+function buildRoomBtns(){
+  var rb = document.getElementById("roomBtns");
+  rb.innerHTML = "";
+  AREAS.forEach(function(a, i){
+    if(a.floor !== curFloor) return;
+    var b = document.createElement("button");
+    b.textContent = a.name;
+    b.dataset.ai = i;
+    b.onclick = function(){ stopTour(); selectRoom(i, 0); focusArea(a); };
+    rb.appendChild(b);
+  });
+}
+
+function setFloor(fi, doSelect){
+  if(overviewMode){
+    overviewMode = false;
+    btnOverview.textContent = "Lihat Gedung";
+    btnOverview.classList.remove("on");
+  }
+  curFloor = fi;
+  floorGroups.forEach(function(g, i){ g.visible = (i === fi); });
+  document.querySelectorAll("#floorBtns button").forEach(function(b, i){
+    b.classList.toggle("on", i === fi);
+  });
+  buildRoomBtns();
+  if(doSelect !== false){
+    var first = AREAS.findIndex(function(a){ return a.floor === fi; });
+    if(first >= 0) selectRoom(first, 0);
+    focusFloor(fi);
+  }
+}
+
+function buildWaCardHtml(wa){
+  if(!wa) return "";
+  var waUrl = "https://wa.me/" + wa.waNumber + "?text=" + encodeURIComponent(wa.waText);
+  var qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(waUrl);
+  return '<div class="wa-card">'
+    + '<a class="wa-qr" href="'+waUrl+'" target="_blank" rel="noopener" title="Scan atau Klik Barcode WhatsApp">'
+      + '<img src="'+qrApi+'" alt="Barcode WhatsApp '+escapeHtml(wa.name)+'">'
+    + '</a>'
+    + '<div class="wa-info">'
+      + '<strong>WhatsApp Langsung &bull; '+escapeHtml(wa.name)+'</strong>'
+      + '<span>'+escapeHtml(wa.phoneDisplay)+'</span>'
+      + '<a class="wa-btn" href="'+waUrl+'" target="_blank" rel="noopener">💬 Hubungi via WhatsApp</a>'
+    + '</div>'
+  + '</div>';
+}
+
+function renderRightPanel(a, ag, agentIdx){
+  var sim = findSim(a, ag);
+  var statusKey = sim ? sim.status : ag.status;
+  var st = STATUS[statusKey] || STATUS.WORKING;
+
+  var key = agentKey(a, agentIdx);
+  if(!CHATS[key]){ CHATS[key] = [{who:"agent", text: ag.reply}]; }
+  var hist = CHATS[key];
+
+  var msgsHtml = hist.map(function(m){
+    return m.who === "me"
+      ? '<div class="bubble me">'+escapeHtml(m.text)+'</div>'
+      : '<div class="bubble"><span class="who">'+escapeHtml(ag.name)+' &middot; '+escapeHtml(ag.role)+'</span><br>'+escapeHtml(m.text)+'</div>';
+  }).join("");
+
+  rightPanel.innerHTML =
+    '<div class="room-summary">'
+      + '<div><span class="tag" style="background:'+a.dark+'">'+escapeHtml(a.tag)+'</span>'
+      + '<span class="status-pill" style="background:'+st.bg+'">'+st.label+'</span></div>'
+      + '<h2>'+escapeHtml(a.name)+'</h2>'
+      + '<p>'+escapeHtml(a.desc)+'</p>'
+      + buildWaCardHtml(a.waContact)
+      + '<div class="agents">'
+      + a.agents.map(function(x, i){
+          return '<button data-agent="'+i+'" class="'+(i===agentIdx?"on":"")+'">'+escapeHtml(x.name)+' ('+escapeHtml(x.role)+')</button>';
+        }).join("")
+      + '</div>'
+      + '<div class="agent-actions">'
+      + '<button id="btnAssign">Beri Tugas</button>'
+      + '<button id="btnFollowAgent" class="ghost">'+(followSim===sim ? "Berhenti Ikuti" : "Ikuti Agen")+'</button>'
+      + '</div>'
+      + (sim && sim.task ? '<div class="taskline"><b>Tugas:</b> '+escapeHtml(sim.task)+'</div>' : '')
+    + '</div>'
+    + '<div class="chat-box">'
+      + '<div class="chat-header"><span>💬 Chat: '+escapeHtml(ag.name)+'</span><span>'+(apiKey() ? "AI OpenAI" : "Lokal TIS")+'</span></div>'
+      + '<div class="chat-messages" id="chatMessages">'+msgsHtml+'</div>'
+      + '<div class="quick-prompts">'
+        + '<button type="button" data-q="WA Direktur Utama Renhard Siahaan">WA Dirut</button>'
+        + '<button type="button" data-q="WA Direktur M. Syaifudin">WA Direktur</button>'
+        + '<button type="button" data-q="Bagian Keuangan Rina">Keuangan (Rina)</button>'
+      + '</div>'
+      + '<div class="chatrow">'
+        + '<input id="chatInput" type="text" placeholder="Tulis pesan ke '+escapeHtml(ag.name)+'..." autocomplete="off">'
+        + '<button id="chatSend" type="button">Kirim</button>'
+      + '</div>'
+    + '</div>';
+
+  var msgContainer = document.getElementById("chatMessages");
+  msgContainer.scrollTop = msgContainer.scrollHeight;
+
+  rightPanel.querySelectorAll(".agents button").forEach(function(btn){
+    btn.onclick = function(){
+      var idx = +btn.dataset.agent;
+      selectRoom(curArea, idx);
+      focusAgent(a.agents[idx]);
+    };
+  });
+
+  document.getElementById("btnAssign").onclick = function(){
+    if(!sim) return;
+    var t = prompt("Tugas untuk " + ag.name + ":", "Koordinasi pekerjaan " + a.name);
+    if(t && t.trim()){
+      sim.task = t.trim();
+      sim.taskT = 18;
+      setAgentStatus(sim, "PROCESSING");
+      renderRightPanel(a, ag, agentIdx);
+    }
+  };
+
+  document.getElementById("btnFollowAgent").onclick = function(){
+    if(!sim) return;
+    followSim = (followSim === sim) ? null : sim;
+    btnFollow.classList.toggle("on", !!followSim);
+    renderRightPanel(a, ag, agentIdx);
+  };
+
+  var input = document.getElementById("chatInput");
+  var sendMsg = function(txt){
+    var v = (typeof txt === "string" ? txt : input.value).trim();
+    if(!v) return;
+    input.value = "";
+    hist.push({who:"me", text: v});
+    renderRightPanel(a, ag, agentIdx);
+
+    var mc = document.getElementById("chatMessages");
+    var tip = document.createElement("div");
+    tip.className = "bubble typing";
+    tip.textContent = ag.name + " sedang mengetik...";
+    mc.appendChild(tip);
+    mc.scrollTop = mc.scrollHeight;
+
+    var done = function(rep){
+      hist.push({who:"agent", text: rep});
+      renderRightPanel(a, ag, agentIdx);
+      var inp = document.getElementById("chatInput");
+      if(inp) inp.focus();
+    };
+
+    if(apiKey()){
+      llmReply(a, ag, hist.slice(0, -1), v).then(function(r){
+        done((r && r.trim()) ? r.trim() : localReply(a, ag, v));
+      }).catch(function(){ done(localReply(a, ag, v)); });
+    } else {
+      setTimeout(function(){ done(localReply(a, ag, v)); }, 300);
+    }
+  };
+
+  rightPanel.querySelectorAll(".quick-prompts button").forEach(function(qb){
+    qb.onclick = function(){ sendMsg(qb.getAttribute("data-q")); };
+  });
+  document.getElementById("chatSend").onclick = function(){ sendMsg(input.value); };
+  input.onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); sendMsg(input.value); } };
+}
+
+function selectRoom(ai, agentIdx){
+  var a = AREAS[ai];
+  curArea = ai; curAgent = agentIdx || 0;
+  var fl = FLOORS[a.floor];
+  caption.innerHTML = '<strong>'+escapeHtml(a.name)+'</strong><span>'+escapeHtml(fl.name)+' &middot; '+escapeHtml(a.tag)+'</span>';
+  document.querySelectorAll("#roomBtns button").forEach(function(b){
+    b.classList.toggle("on", +b.dataset.ai === ai);
+  });
+  renderRightPanel(a, a.agents[curAgent], curAgent);
+}
+
+var floorBtns = document.getElementById("floorBtns");
+FLOORS.forEach(function(f, i){
+  var b = document.createElement("button");
+  b.innerHTML = '<span>'+escapeHtml(f.name)+'</span><small>'+escapeHtml(f.sub)+'</small>';
+  b.onclick = function(){ stopTour(); setFloor(i); };
+  floorBtns.appendChild(b);
+});
+
+document.getElementById("btnReceptionShortcut").onclick = function(){
+  stopTour();
+  setFloor(0, false);
+  selectRoom(0, 0);
+  focusArea(AREAS[0]);
+};
+
+document.getElementById("btnTour").onclick = function(){
+  if(tourTimer){ stopTour(); return; }
+  var bt = document.getElementById("btnTour");
+  bt.textContent = "■ Stop Tur";
+  bt.classList.add("on");
+  tourIdx = 0;
+  var step = function(){
+    var ai = tourIdx % AREAS.length;
+    var a = AREAS[ai];
+    if(a.floor !== curFloor) setFloor(a.floor, false);
+    selectRoom(ai, 0);
+    focusArea(a);
+    tourIdx++;
+  };
+  step();
+  tourTimer = setInterval(step, 3500);
+};
+
+var btnRotate = document.getElementById("btnRotate");
+btnRotate.onclick = function(){
+  controls.autoRotate = !controls.autoRotate;
+  btnRotate.classList.toggle("on", controls.autoRotate);
+};
+document.getElementById("btnZoomIn").onclick = function(){ dolly(0.8); };
+document.getElementById("btnZoomOut").onclick = function(){ dolly(1.25); };
+btnFollow.onclick = function(){
+  var a = AREAS[curArea];
+  var ag = a.agents[curAgent];
+  var sim = findSim(a, ag);
+  if(!sim) return;
+  followSim = (followSim === sim) ? null : sim;
+  btnFollow.classList.toggle("on", !!followSim);
+  if(followSim) focusAgent(ag);
+  renderRightPanel(a, ag, curAgent);
+};
+document.getElementById("btnAI").onclick = function(){
+  if(apiKey()){
+    if(confirm("Hapus kunci OpenAI dan kembali ke mode Lokal?")) clearApiKey();
+  } else {
+    var k = prompt("Masukkan kunci API OpenAI (sk-...):");
+    if(k && k.trim()) setApiKey(k.trim());
+  }
+  updateAIBtn();
+  renderRightPanel(AREAS[curArea], AREAS[curArea].agents[curAgent], curAgent);
+};
+updateAIBtn();
+
+var ray = new THREE.Raycaster();
+var ndc = new THREE.Vector2();
+var downPos = null;
+renderer.domElement.addEventListener("pointerdown", function(e){ downPos = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", function(e){
+  if(!downPos) return;
+  var dx = e.clientX - downPos[0], dy = e.clientY - downPos[1];
+  downPos = null;
+  if(dx*dx + dy*dy > 36) return;
+  var rect = renderer.domElement.getBoundingClientRect();
+  ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  ray.setFromCamera(ndc, camera);
+
+  var hitsA = ray.intersectObjects(agentHit, false).filter(function(h){
+    var sim = h.object.userData.simRef;
+    return sim && (overviewMode || sim.area.floor === curFloor);
+  });
+  if(hitsA.length){
+    var sim = hitsA[0].object.userData.simRef;
+    var ai = AREAS.indexOf(sim.area);
+    var agi = sim.area.agents.indexOf(sim.data);
+    stopTour();
+    if(sim.area.floor !== curFloor) setFloor(sim.area.floor, false);
+    selectRoom(ai, agi);
+    focusAgent(sim.data);
+    return;
+  }
+
+  var hitsR = ray.intersectObjects(areaMeshes, false).filter(function(h){
+    var a = AREAS.find(function(x){ return x.id === h.object.userData.areaId; });
+    return a && (overviewMode || a.floor === curFloor);
+  });
+  if(hitsR.length){
+    var ai = AREAS.findIndex(function(x){ return x.id === hitsR[0].object.userData.areaId; });
+    if(ai >= 0){
+      stopTour();
+      if(AREAS[ai].floor !== curFloor) setFloor(AREAS[ai].floor, false);
+      selectRoom(ai, 0);
+      focusArea(AREAS[ai]);
+    }
+  }
+});
+controls.addEventListener("start", function(){ stopTour(); });
+
+setFloor(0);
+</script>
+</body>
+</html>
