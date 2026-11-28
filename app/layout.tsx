@@ -72,9 +72,9 @@ export default function RootLayout({
                 <Link href="/#contact" className="font-semibold hover:text-blue-300 transition-colors">
                   Log in
                 </Link>
-                <Link href="/#contact" className="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg">
+                <a href="/hubungi-kami.html" className="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg">
                   Hubungi Kami
-                </Link>
+                </a>
               </div>
 
             </div>
@@ -110,3 +110,4 @@ export default function RootLayout({
     </html>
   );
 }
+```[cite: 24]
