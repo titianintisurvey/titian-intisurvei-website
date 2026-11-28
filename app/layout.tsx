@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <head>
-        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
       </head>
       <body className="bg-slate-50">
         
@@ -40,15 +40,8 @@ export default function RootLayout({
             <div className="flex justify-between items-center py-1">
               
               {/* Logo & Brand Tampil Penuh Tanpa Bulatan Putih */}
-              <Link href="/" className="flex flex-col items-center hover:scale-105 transition-transform duration-300">
-                <Image
-                  src="/tis-logo.png"
-                  alt={`Logo ${company.name}`}
-                  width={75} 
-                  height={75} 
-                  className="drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)] object-contain"
-                  priority
-                />
+              <Link className="flex flex-col items-center hover:scale-105 transition-transform duration-300" href="/">
+                <Image ${company.name}`} alt="{`Logo" className="drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)] object-contain" height="{75}" priority src="/tis-logo.png" width="{75}"/>
                 <strong className="text-lg md:text-xl tracking-tight font-extrabold drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] text-center text-white mt-1">
                   {company.name}
                 </strong>
@@ -56,23 +49,23 @@ export default function RootLayout({
 
               {/* Menu Tengah */}
               <nav className="hidden md:flex space-x-8 font-medium drop-shadow-md items-center">
-                <Link href="/#about" className="hover:text-blue-300 transition-colors">Profil</Link>
+                <Link className="hover:text-blue-300 transition-colors" href="/#about">Profil</Link>
                 <a href="/tis_virtual_office_v6.html" className="hover:text-blue-300 transition-colors">Layanan</a>
-                <Link href="/portfolio" className="hover:text-blue-300 transition-colors">Portofolio</Link>
-                <Link href="/#projects" className="hover:text-blue-300 transition-colors">Pengalaman</Link>
+                <Link className="hover:text-blue-300 transition-colors" href="/portfolio">Portofolio</Link>
+                <Link className="hover:text-blue-300 transition-colors" href="/#projects">Pengalaman</Link>
                 
                 {/* Menu Tools Baru (Untuk Tampilan Desktop) */}
-                <Link href="/peta-pancang.html" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] font-bold hover:text-blue-300 transition-colors">
+                <Link className="text-[#38bdf8] font-bold hover:text-blue-300 transition-colors" href="/peta-pancang.html" rel="noopener noreferrer" target="_blank">
                   Tools
                 </Link>
               </nav>
 
               {/* Tombol Aksi Kanan */}
               <div className="hidden md:flex items-center gap-5 drop-shadow-md">
-                <Link href="/#contact" className="font-semibold hover:text-blue-300 transition-colors">
+                <Link className="font-semibold hover:text-blue-300 transition-colors" href="/#contact">
                   Log in
                 </Link>
-                <Link href="/#contact" className="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg">
+                <Link className="bg-white text-slate-900 px-6 py-2.5 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg" href="/#contact">
                   Hubungi Kami
                 </Link>
               </div>
@@ -92,29 +85,12 @@ export default function RootLayout({
               <p className="text-slate-400 max-w-sm text-sm leading-relaxed">{company.address}</p>
             </div>
             <div className="flex flex-wrap gap-4 text-sm font-medium">
-              <Link href="/" className="hover:text-blue-400">Beranda</Link>
+              <Link className="hover:text-blue-400" href="/">Beranda</Link>
               <a href="/tis_virtual_office_v6.html" className="hover:text-blue-400">Layanan</a>
               
               {/* Menu Tools Baru (Untuk Tampilan Mobile / HP) */}
-              <Link href="/peta-pancang.html" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] hover:text-blue-400">
+              <Link className="text-[#38bdf8] hover:text-blue-400" href="/peta-pancang.html" rel="noopener noreferrer" target="_blank">
                 Tools Peta
               </Link>
 
-              <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-blue-400">Google Maps</a>
-              <a href={`mailto:${company.email}`} className="hover:text-blue-400">{company.email}</a>
-            </div>
-          </div>
-        </footer>
-
-      </body>
-    </html>
-  );
-}
-```[cite: 29, 36]
-
-### Langkah Setelah *Paste* `layout.tsx`
-1. *Commit* dan *push* `layout.tsx` ke *branch* `main` di GitHub, lalu tunggu *deploy* selesai[cite: 25].
-2. Muat ulang halaman `titianintisurvei.com` (tekan `Ctrl+F5` atau *hard refresh* bila *cache* lama masih tersimpan), lalu klik menu **Layanan**[cite: 26, 36].
-3. **Verifikasi:** Alamat halaman akan menuju `[https://www.titianintisurvei.com/tis_virtual_office_v6.html](https://www.titianintisurvei.com/tis_virtual_office_v6.html)` dan menampilkan **Kantor Virtual 3D**[cite: 29].
-
-Apakah menu **Layanan** sudah mengarah ke `tis_virtual_office_v6.html` setelah *deploy* selesai?
+              <a href={company.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-blue-400">
